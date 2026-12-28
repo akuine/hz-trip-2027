@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>杭州 · 元旦三日游｜行程地图（精修版）</title>
+<style>
+  :root{
+    --ink:#172628; --ink2:#1E3032; --paper:#F7F0E2; --cream:#FFF9EE;
+    --gold:#E8A93C; --orange:#E7552F; --blue:#2463C4; --muted:#A9B7B1;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{background:#122022;scroll-behavior:smooth;}
+  body{
+    margin:0; min-height:100vh; color:#F4EEDF;
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(232,169,60,.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 20%, rgba(36,99,196,.12), transparent 60%),
+      linear-gradient(180deg,#152628 0%,#101D1F 100%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 48px;}
+  header{padding:24px 4px 14px;display:flex;align-items:center;gap:14px;}
+  .seal{flex:none;width:52px;height:62px;border-radius:8px;background:linear-gradient(160deg,#DD5332,#C53F25);color:#FFF7EA;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC","Songti SC",STSong,serif;font-weight:800;font-size:22px;letter-spacing:2px;line-height:1.05;padding-left:2px;box-shadow:0 5px 14px rgba(0,0,0,.3);position:relative;}
+  .seal::after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,246,230,.55);border-radius:4px;}
+  .head-txt h1{margin:0;font-family:"Noto Serif SC","Songti SC",STSong,serif;font-size:24px;letter-spacing:1.4px;font-weight:800;color:#FBF4E6;line-height:1.25;}
+  .head-txt p{margin:5px 0 0;font-size:13px;color:#AEBAB4;letter-spacing:.6px;}
+  .head-txt p em{font-style:normal;color:#E8C58B;}
+  .tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:10px 0 12px;background:linear-gradient(180deg,rgba(18,32,34,.98) 72%,rgba(18,32,34,0));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .tab{flex:1;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#D9D2C2;border-radius:13px;padding:9px 6px 8px;cursor:pointer;font-family:inherit;text-align:center;transition:.2s;min-width:0;}
+  .tab b{display:block;font-size:14px;letter-spacing:.6px;color:#F7F0E2;font-weight:750;}
+  .tab span{display:block;font-size:11px;color:#9FB0AA;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tab.active{background:linear-gradient(160deg,#FBF3E3,#F1E3CA);border-color:#F1C77A;box-shadow:0 6px 18px rgba(0,0,0,.28);}
+  .tab.active b{color:#1D2B2B;}
+  .tab.active span{color:#9A6A2E;}
+  .stage{position:relative;border-radius:20px;overflow:hidden;background:#EFE6D4;box-shadow:0 18px 50px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.14);cursor:zoom-in;}
+  .stage a{display:block;line-height:0;}
+  .stage img{display:block;width:100%;height:auto;aspect-ratio:1080/2480;background:#EFE6D4;}
+  .hint{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 0;font-size:12px;color:#95A6A0;letter-spacing:.3px;}
+  .hint b{color:#E8C58B;font-weight:600;}
+  .info{margin-top:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:14px 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .info-main{flex:1;min-width:200px;}
+  .info-main .kicker{font-size:12px;color:#E8A93C;letter-spacing:1.6px;font-weight:700;}
+  .info-main h2{margin:4px 0 0;font-family:"Noto Serif SC","Songti SC",STSong,serif;font-size:18.5px;line-height:1.35;color:#FBF4E6;font-weight:800;}
+  .info-main p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:#AEBAB4;}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;letter-spacing:.3px;white-space:nowrap;transition:.18s;}
+  .btn.primary{background:linear-gradient(160deg,#F0B450,#E29432);color:#2B1C08;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+  .btn.ghost{background:rgba(255,255,255,.07);color:#F0E7D5;border:1px solid rgba(255,255,255,.16);}
+  .btn:active{transform:translateY(1px);}
+  .overview,.todo{margin-top:22px;}
+  .sec-title{display:flex;align-items:center;gap:9px;font-family:"Noto Serif SC","Songti SC",STSong,serif;font-size:17px;font-weight:800;letter-spacing:1.6px;color:#FBF4E6;margin:0 2px 10px;}
+  .sec-title::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--gold);display:inline-block;}
+  .day-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:inherit;transition:.18s;}
+  .day-row:hover{background:rgba(255,255,255,.075);}
+  .day-row .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;}
+  .day-row .txt{flex:1;min-width:0;}
+  .day-row .txt b{display:block;font-size:14.5px;font-weight:700;color:#F7F0E2;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .day-row .txt span{display:block;font-size:12px;color:#9FB0AA;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .day-row .go{flex:none;font-size:12px;color:#E8C58B;font-weight:600;}
+  .todo-list{margin:0;padding:0;list-style:none;}
+  .todo-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);border-radius:14px;padding:11px 13px;margin-bottom:8px;font-size:13px;line-height:1.6;color:#E9E2D2;cursor:pointer;}
+  .todo-list li b{color:#FBF4E6;}
+  .todo-list .box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.5);margin-top:2px;position:relative;}
+  .todo-list li.done .box{background:var(--gold);border-color:var(--gold);}
+  .todo-list li.done .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #2B1C08;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .todo-list li.done{opacity:.6;text-decoration:line-through;}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,14,16,.95);display:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:52px 10px 24px;}
+  .lightbox.open{display:block;}
+  .lightbox img{display:block;width:100%;max-width:1080px;height:auto;margin:0 auto;border-radius:10px;}
+  .lb-close{position:fixed;top:12px;right:14px;z-index:101;border:1px solid rgba(255,255,255,.25);background:rgba(20,34,36,.92);color:#FBF4E6;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;line-height:1.75;color:#8FA19B;}
+  footer .note{color:#D8CDB8;font-size:12.5px;font-weight:500;}
+  footer .credit{margin-top:3px;font-size:11.5px;color:#7C8F89;}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(20,32,34,.94);color:#F7F0E2;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (max-width:420px){
+    .head-txt h1{font-size:21px;}
+    .tab b{font-size:13px;}
+    .info{padding:12px;}
+    .btn{padding:9px 11px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">杭州</div>
+    <div class="head-txt">
+      <h1>杭州 · 元旦三日游</h1>
+      <p><em>精修版</em> · 三张竖版行程地图 · 手机查看 / 长按保存</p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="选择日期">
+    <button class="tab active" data-day="1" type="button"><b>Day 1</b><span>钱王祠 · 游船 · 雷峰塔</span></button>
+    <button class="tab" data-day="2" type="button"><b>Day 2</b><span>灵隐 · 永福 · 德寿宫</span></button>
+    <button class="tab" data-day="3" type="button"><b>Day 3</b><span>西兴古镇 · 菜场 · 机场</span></button>
+  </nav>
+
+  <div class="stage" id="stage">
+    <a id="posterLink" href="day1_hd.jpg?v=20261228v3" target="_blank" rel="noopener" aria-label="查看高清原图"><img id="posterImg" src="day1.jpg?v=20261228v3" alt="Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图" width="1080" height="2480"></a>
+  </div>
+  <div class="hint"><span>点图查看 <b>2160×4960 高清原图</b>，长按图片可保存</span><span>← 左右滑动切换 →</span></div>
+
+  <section class="info">
+    <div class="info-main">
+      <div class="kicker" id="kicker">DAY 1 · 湖山线 · 12 个节点</div>
+      <h2 id="dayTitle">钱王祠上船—三潭印月—花港—雷峰塔</h2>
+      <p id="dayCaption">避开湖滨一公园长队：13:45 从钱王祠码头上船（提前买通票电子票），小瀛洲 15:00 前走「花港方向」队离岛，花港步行至雷峰塔看 17:07 日落（17:00 停止入园）。⚠️ 17:00 在塔上先远程取晚餐号（一席地鸡窝 / 不老里 / 浩海火烧云傣家菜·高德全城第3）；怕挤走 Plan B 回滨江吃晚饭 + 19:30 奥体看灯光秀。</p>
+    </div>
+    <div class="actions"><a class="btn primary" id="hdLink" href="day1_hd.jpg?v=20261228v3" target="_blank" rel="noopener">高清原图 ↗</a><a class="btn ghost" id="jpgLink" href="day1.jpg?v=20261228v3" download>下载手机版</a></div>
+  </section>
+
+  <section class="overview">
+    <h3 class="sec-title">三日一览</h3>
+    <button class="day-row" data-day="1" type="button">
+      <span class="num">1</span>
+      <span class="txt"><b>Day 1｜钱王祠上船—三潭印月—花港—雷峰塔</b><span>10:50 落地 · 钱王祠避长队登岛 · 雷峰夕照 · 热鸡锅/灯光秀双选</span></span>
+      <span class="go">查看 →</span>
+    </button>
+    <button class="day-row" data-day="2" type="button">
+      <span class="num">2</span>
+      <span class="txt"><b>Day 2｜灵隐—永福素面—德寿宫—十五奎巷</b><span>07:05 公交专线进灵隐 · 永福福泉素面 · 西线茶歇 · 免预约德寿宫</span></span>
+      <span class="go">查看 →</span>
+    </button>
+    <button class="day-row" data-day="3" type="button">
+      <span class="num">3</span>
+      <span class="txt"><b>Day 3｜西兴古镇—网红菜场—萧山机场 T3</b><span>自然醒先退房存行李 · 古镇与西兴菜场 · 15:30 赴机场 · 19:20 起飞</span></span>
+      <span class="go">查看 →</span>
+    </button>
+  </section>
+
+  <section class="todo">
+    <h3 class="sec-title">出发前要办的事（点击打勾）</h3>
+    <ul class="todo-list" id="todoList">
+      <li><span class="box"></span><span><b>立刻约灵隐飞来峰（1 月 2 日上午场）</b>：微信/支付宝搜「杭州灵隐飞来峰」小程序实名预约（免门票但<b>不接当日约</b>，1/2 名额已放号，没号立刻开「线上候补」），入园务必带<b>身份证原件</b>。</span></li>
+      <li><span class="box"></span><span><b>提前买西湖游船电子票 & 雷峰塔门票</b>：公众号「西湖游船」/「西湖旅游」买含上岛通票（55/70 元），从<b>钱王祠码头</b>上船人少，离岛走「花港方向」；雷峰塔 40 元（17:00 停止入园）。</span></li>
+      <li><span class="box"></span><span><b>德寿宫无需抢预约</b>：个人参观已全面<b>免预约</b>，带身份证直接刷卡或支付宝扫码进馆（16:30 停止入馆，高峰可能间歇限流）。</span></li>
+      <li><span class="box"></span><span><b>灵隐别去十方苑</b>：灵隐寺内十方苑素面已于 2025 年 8 月停业，直接吃隔壁<b>永福寺·福泉素面</b>（20–30 元），寺外必比登备选知竹/庆春朴门。</span></li>
+      <li><span class="box"></span><span><b>提前远程取号 / 预约私房菜</b>：Day 1 <b>17:00 在雷峰塔上</b>先用点评取一席地 / 不老里 / 浩海火烧云号（火烧云常排 1–2 小时）；Day 2 若冲同巷精致私房<b>江南渔哥</b>，务必<b>提前几天电话预约</b>；吃新周记则 <b>16:30 先取号</b>。</span></li>
+      <li><span class="box"></span><span><b>确认萱萱冰爽屋元旦营业</b>：致电 <b>15260518961</b>；12:30 才开门，常排队半小时，元旦零度天量力而行。</span></li>
+      <li><span class="box"></span><span><b>出发当天手机复核</b>：高德 App 搜「扫街榜2026」核对实时营业状态；查西湖元旦限行及大风天气下 19:30 音乐喷泉是否停演。</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="note">营业时间、游船班次及元旦限行以出发当天地图/官方公告为准</div>
+    <div class="credit">底图 © 高德地图 · 2027 元旦天气晴冷（早晚近 0℃），务必防风保暖。</div>
+  </footer>
+</div>
+<div class="lightbox" id="lightbox"><button class="lb-close" id="lbClose" type="button">关闭 ×</button><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const EMBEDDED = false;
+  const DATA = {"1":{"kicker":"DAY 1 · 湖山线 · 12 个节点","title":"钱王祠上船—三潭印月—花港—雷峰塔","caption":"避开湖滨一公园长队：13:45 从钱王祠码头上船（提前买通票电子票），小瀛洲 15:00 前走「花港方向」队离岛，花港步行至雷峰塔看 17:07 日落（17:00 停止入园）。⚠️ 17:00 在塔上先远程取晚餐号（一席地鸡窝 / 不老里 / 浩海火烧云傣家菜·高德全城第3）；怕挤走 Plan B 回滨江吃晚饭 + 19:30 奥体看灯光秀。","jpg":"day1.jpg?v=20261228v3","png":"day1_hd.jpg?v=20261228v3","dlName":"day1.jpg","alt":"Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图"},"2":{"kicker":"DAY 2 · 山寺、茶歇与老城 · 12 个节点","title":"灵隐—永福素面—德寿宫—十五奎巷","caption":"07:05 从星民站乘地铁转 3 号线至黄龙 C 口/东岳 D 口换灵隐公交专线（网约车限行只到西溪路 608 号/小牙坞）。飞来峰免票须提前预约、带身份证；午餐直接吃隔壁永福寺·福泉素面（灵隐十方苑已停业）。午后茅家埠/浴鹄湾轻走喝茶歇脚（怕冷直接公交去大井巷茶馆），15:05 刷身份证免预约进德寿宫（16:30 停入），晚餐十五奎巷选新周记（16:30 先取号）或同巷精致私房彩蛋江南渔哥（高德极致甄选上城第2，须提前电话预约），另备必吃榜啫卤爷/扫街榜阿咪面馆。","jpg":"day2.jpg?v=20261228v3","png":"day2_hd.jpg?v=20261228v3","dlName":"day2.jpg","alt":"Day 2 灵隐、永福寺素面、西线茶歇、德寿宫与十五奎巷行程地图"},"3":{"kicker":"DAY 3 · 运河与返程 · 13 个节点","title":"西兴古镇—网红菜场—萧山机场 T3","caption":"睡到自然醒，09:00–09:45 先退房并将行李寄存前台（避免超 12:00 退房线）；慢逛西兴古镇与过塘行陈列馆（周日正常开），菜市场按顺序吃：强哥葱油饼趁早 → 桥头面馆或运河土菜馆 → Lemony 披萨/肉爸小吃 → 萱萱冰爽屋（12:30 才开）。13:45 回住处取行李稍歇，15:30 走机场公路赴 T3，19:20 起飞。（摄影党早起彩蛋：可 07:00 先打车拍无人断桥白堤）","jpg":"day3.jpg?v=20261228v3","png":"day3_hd.jpg?v=20261228v3","dlName":"day3.jpg","alt":"Day 3 西兴古镇、西兴农贸市场与萧山机场 T3 返程行程地图"}};
+  const img = document.getElementById('posterImg');
+  const posterLink = document.getElementById('posterLink');
+  const hdLink = document.getElementById('hdLink');
+  const jpgLink = document.getElementById('jpgLink');
+  const zoomBtn = document.getElementById('zoomBtn');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbClose = document.getElementById('lbClose');
+  const kicker = document.getElementById('kicker');
+  const dayTitle = document.getElementById('dayTitle');
+  const dayCaption = document.getElementById('dayCaption');
+  const tabs = [...document.querySelectorAll('.tab')];
+  const rows = [...document.querySelectorAll('.day-row')];
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>toast.classList.remove('show'), 1800);
+  }
+  function openZoom(){
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lightbox.classList.add('open'); lightbox.scrollTop = 0;
+  }
+  if (EMBEDDED) {
+    img.addEventListener('click', openZoom);
+    if (zoomBtn) zoomBtn.addEventListener('click', openZoom);
+  }
+  lbClose.addEventListener('click', ()=>lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e=>{ if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+  function setDay(n, push=true){
+    const d = DATA[n]; if(!d) return;
+    img.src = d.jpg; img.alt = d.alt;
+    if (posterLink) posterLink.href = d.png;
+    if (hdLink) hdLink.href = d.png;
+    if (jpgLink) { jpgLink.href = d.jpg; jpgLink.download = d.dlName; }
+    kicker.textContent = d.kicker; dayTitle.textContent = d.title; dayCaption.textContent = d.caption;
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.day === String(n)));
+    if(push && history.replaceState) history.replaceState(null,'','#day'+n);
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{ setDay(t.dataset.day); window.scrollTo({top:0,behavior:'smooth'}); }));
+  rows.forEach(r=>r.addEventListener('click',()=>{ setDay(r.dataset.day); window.scrollTo({top:0,behavior:'smooth'}); }));
+
+  const KEY = 'hz-trip-v3-todo';
+  const items = [...document.querySelectorAll('#todoList li')];
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { done = []; }
+  items.forEach((li, i) => {
+    li.classList.toggle('done', !!done[i]);
+    li.addEventListener('click', () => {
+      done[i] = !done[i]; li.classList.toggle('done', done[i]);
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {}
+    });
+  });
+
+  let sx=0, sy=0, tracking=false;
+  const stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', e=>{ if(e.touches.length!==1) return; tracking=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    if(!tracking) return; tracking=false;
+    const t=e.changedTouches[0]; const dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.4){
+      const cur=Number(document.querySelector('.tab.active').dataset.day);
+      const next = dx<0 ? Math.min(3,cur+1) : Math.max(1,cur-1);
+      if(next!==cur){ setDay(next); showToast('已切换到 Day '+next); }
+    }
+  }, {passive:true});
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape') { lightbox.classList.remove('open'); return; }
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+    const cur=Number(document.querySelector('.tab.active').dataset.day);
+    const next = e.key==='ArrowRight' ? Math.min(3,cur+1) : Math.max(1,cur-1);
+    if(next!==cur) setDay(next);
+  });
+  if (!EMBEDDED) {
+    window.addEventListener('load', ()=>{ Object.values(DATA).forEach(d=>{ const i=new Image(); i.src=d.jpg; }); });
+  }
+  const m = location.hash.match(/day([123])/);
+  setDay(m ? m[1] : 1, false);
+</script>
+</body>
+</html>
