@@ -21,11 +21,12 @@
     --celadon-ink: #FAF7F0;
     --celadon-wash: rgba(26, 75, 78, 0.08);
     --gold: #B98A42;
+    --gold-wash: rgba(185, 138, 66, 0.14);
     --cinnabar: #B23B26;
     --cinnabar-wash: rgba(178, 59, 38, 0.09);
     --hairline: rgba(22, 33, 32, 0.11);
     --hairline-strong: rgba(22, 33, 32, 0.22);
-    --glass: rgba(243, 239, 230, 0.84);
+    --glass: rgba(243, 239, 230, 0.86);
     --shadow-poster: 0 28px 64px -22px rgba(22, 33, 32, 0.28), 0 6px 16px -4px rgba(22, 33, 32, 0.09);
     --shadow-card: 0 12px 32px -14px rgba(22, 33, 32, 0.14);
     --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
@@ -47,11 +48,12 @@
     --celadon-ink: #131919;
     --celadon-wash: rgba(212, 169, 94, 0.12);
     --gold: #D4A95E;
+    --gold-wash: rgba(212, 169, 94, 0.16);
     --cinnabar: #E6755D;
     --cinnabar-wash: rgba(230, 117, 93, 0.14);
     --hairline: rgba(242, 236, 224, 0.11);
     --hairline-strong: rgba(242, 236, 224, 0.24);
-    --glass: rgba(14, 20, 21, 0.84);
+    --glass: rgba(14, 20, 21, 0.86);
     --shadow-poster: 0 32px 72px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(242, 236, 224, 0.08);
     --shadow-card: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
   }
@@ -74,7 +76,6 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
-  /* Subtle washi paper grain overlay (compositor-safe, pointer-events none) */
   body::before {
     content: "";
     position: fixed;
@@ -103,10 +104,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     color: #F7F2E8;
     background: linear-gradient(180deg, rgba(13, 20, 20, 0.56) 0%, rgba(13, 20, 20, 0) 100%);
-    transition: background-color 320ms var(--ease-expo), color 260ms var(--ease-expo), border-color 260ms var(--ease-expo);
+    transition: background-color 150ms ease, color 120ms ease, border-color 150ms ease;
     border-bottom: 1px solid transparent;
   }
   .topbar.scrolled {
@@ -127,7 +128,7 @@
   }
   .tb-brand {
     display: flex; align-items: center; gap: 10px; min-width: 0;
-    text-decoration: none; color: inherit;
+    text-decoration: none; color: inherit; flex: none;
   }
   .tb-seal {
     width: 26px; height: 26px; border-radius: 5px; flex: none;
@@ -153,13 +154,13 @@
     border-color: var(--hairline);
   }
   .tb-day {
-    min-height: 32px; padding: 0 12px;
+    min-height: 32px; padding: 0 11px;
     border: 0; border-radius: 999px;
     background: transparent; color: inherit;
     font-family: inherit; font-size: 12.5px; font-weight: 600;
     font-variant-numeric: tabular-nums;
-    cursor: pointer;
-    transition: background-color 220ms var(--ease-expo), color 220ms var(--ease-expo);
+    cursor: pointer; white-space: nowrap;
+    transition: background-color 140ms ease, color 120ms ease;
   }
   .tb-day.active {
     background: #FAF5EA;
@@ -169,26 +170,35 @@
     background: var(--celadon);
     color: var(--celadon-ink);
   }
-  .tb-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+  .tb-tools { display: flex; align-items: center; gap: 6px; flex: none; }
   .tb-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    min-width: 38px; min-height: 38px; padding: 0 12px;
+    min-width: 36px; min-height: 36px; padding: 0 11px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(15, 22, 22, 0.24);
-    color: inherit; font-family: inherit; font-size: 12.5px; font-weight: 600;
-    cursor: pointer;
+    background: rgba(15, 22, 22, 0.26);
+    color: inherit; font-family: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
     transition: background-color 200ms var(--ease-expo), transform 160ms var(--ease-expo);
   }
   .topbar.scrolled .tb-btn {
     border-color: var(--hairline-strong);
     background: var(--bg-elevated);
   }
+  .tb-btn.accent {
+    border-color: rgba(226, 190, 122, 0.55);
+    color: #F4DEB0;
+  }
+  .topbar.scrolled .tb-btn.accent {
+    border-color: var(--celadon);
+    color: var(--celadon);
+    background: var(--celadon-wash);
+  }
   .tb-btn:active { transform: scale(0.95); }
-  .tb-btn svg { width: 15px; height: 15px; }
+  .tb-btn svg { width: 14px; height: 14px; flex: none; }
 
   /* =========================================================
-     1. CINEMATIC EDITORIAL HERO (Full-bleed Song-era Film Cover)
+     1. CINEMATIC EDITORIAL HERO
      ========================================================= */
   .hero {
     position: relative;
@@ -219,22 +229,13 @@
     will-change: transform, clip-path, opacity;
   }
   .hero-slide.is-prev {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: scale(1.02);
-    z-index: 1;
+    opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1.02); z-index: 1;
   }
   .hero-slide.is-active {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: scale(1.0);
-    z-index: 2;
+    opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1.0); z-index: 2;
     animation: kenBurns 18s ease-out forwards;
   }
-  @keyframes kenBurns {
-    from { transform: scale(1.06); }
-    to { transform: scale(1.0); }
-  }
+  @keyframes kenBurns { from { transform: scale(1.06); } to { transform: scale(1.0); } }
   .hero-scrim {
     position: absolute;
     inset: 0;
@@ -244,7 +245,6 @@
       linear-gradient(90deg, rgba(13, 19, 19, 0.62) 0%, rgba(13, 19, 19, 0.14) 55%, rgba(13, 19, 19, 0.25) 100%);
   }
 
-  /* Vertical Song-era poetic calligraphy tag (Tategaki) */
   .hero-vertical {
     position: absolute;
     top: 86px;
@@ -276,8 +276,7 @@
   }
   .v-seal-dot {
     width: 8px; height: 8px; border-radius: 2px;
-    background: #C8442C;
-    margin: 10px auto 0;
+    background: #C8442C; margin: 10px auto 0;
   }
 
   .hero-inner {
@@ -292,77 +291,57 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 18px;
+    gap: 8px 16px;
     font-size: 12.5px;
-    letter-spacing: 0.14em;
-    color: rgba(250, 246, 238, 0.8);
+    letter-spacing: 0.12em;
+    color: rgba(250, 246, 238, 0.82);
     font-variant-numeric: tabular-nums;
   }
-  .hero-kicker-row .chap {
-    color: #E2BE7A;
-    font-weight: 700;
+  .hero-kicker-row .chap { color: #E2BE7A; font-weight: 700; }
+  .hero-kicker-row .sep { width: 22px; height: 1px; background: rgba(250, 246, 238, 0.35); }
+  .trip-status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    border: 1px solid rgba(226, 190, 122, 0.48);
+    background: rgba(226, 190, 122, 0.14);
+    color: #F4DEB0;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+    backdrop-filter: blur(6px);
   }
-  .hero-kicker-row .sep {
-    width: 24px; height: 1px;
-    background: rgba(250, 246, 238, 0.35);
+  .trip-status-pill .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #E2BE7A;
+  }
+  .trip-status-pill.is-live .live-dot {
+    background: #5EEAD4;
+    box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.25);
   }
 
-  /* Masked Curtain Text Reveal (pure CSS keyframes — 100% deterministic across all WebViews) */
-  .mask-line {
-    display: block;
-    overflow: hidden;
-  }
-  .mask-line > span {
-    display: inline-block;
-  }
-  .hero.is-revealing .mask-line > span {
-    animation: curtainRise 640ms var(--ease-expo) both;
-  }
-  .hero.is-revealing .hero-sub {
-    animation: gentleFadeUp 560ms 70ms var(--ease-expo) both;
-  }
-  .hero.is-revealing .hero-vertical {
-    animation: gentleFadeDown 560ms 40ms var(--ease-expo) both;
-  }
-  @keyframes curtainRise {
-    from { transform: translateY(104%); opacity: 0; }
-    to { transform: translateY(0%); opacity: 1; }
-  }
-  @keyframes gentleFadeUp {
-    from { transform: translateY(12px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  @keyframes gentleFadeDown {
-    from { transform: translateY(-10px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
+  .mask-line { display: block; overflow: hidden; }
+  .mask-line > span { display: inline-block; }
+  .hero.is-revealing .mask-line > span { animation: curtainRise 640ms var(--ease-expo) both; }
+  .hero.is-revealing .hero-sub { animation: gentleFadeUp 560ms 70ms var(--ease-expo) both; }
+  .hero.is-revealing .hero-vertical { animation: gentleFadeDown 560ms 40ms var(--ease-expo) both; }
+  @keyframes curtainRise { from { transform: translateY(104%); opacity: 0; } to { transform: translateY(0%); opacity: 1; } }
+  @keyframes gentleFadeUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes gentleFadeDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
   .hero-title {
     margin: 14px 0 0;
     max-width: 16em;
     font-family: var(--font-serif);
     font-size: clamp(30px, 5.4vw, 56px);
-    font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: 0.04em;
-    color: #FAF6EE;
-    text-wrap: balance;
+    font-weight: 700; line-height: 1.18; letter-spacing: 0.04em;
+    color: #FAF6EE; text-wrap: balance;
     text-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
   }
   .hero-sub {
-    margin: 14px 0 0;
-    max-width: 640px;
-    font-size: clamp(14px, 1.8vw, 16px);
-    line-height: 1.7;
-    color: rgba(250, 246, 238, 0.84);
-    text-wrap: pretty;
+    margin: 14px 0 0; max-width: 660px;
+    font-size: clamp(14px, 1.8vw, 16px); line-height: 1.7;
+    color: rgba(250, 246, 238, 0.84); text-wrap: pretty;
   }
 
   .hero-cta-row {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   }
   .hero-btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -374,336 +353,310 @@
   }
   .hero-btn:active { transform: scale(0.96); }
   .hero-btn svg { width: 16px; height: 16px; }
-  .hero-btn.solid {
-    background: #FAF5EA; color: #162120;
-  }
+  .hero-btn.solid { background: #FAF5EA; color: #162120; }
   .hero-btn.solid:hover { background: #FFFFFF; transform: translateY(-1px); }
   .hero-btn.glass {
     background: rgba(250, 245, 234, 0.12);
     border-color: rgba(250, 245, 234, 0.34);
-    color: #FAF6EE;
-    backdrop-filter: blur(8px);
+    color: #FAF6EE; backdrop-filter: blur(8px);
   }
   .hero-btn.glass:hover { background: rgba(250, 245, 234, 0.22); }
 
-  /* 3-Day Cinema Chapter Selector Cards docked inside Hero bottom */
   .chapter-strip {
-    margin-top: 34px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    margin-top: 32px; display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   }
   .chap-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    padding: 10px 12px;
-    border-radius: 14px;
+    position: relative; display: flex; align-items: center; gap: 12px; min-width: 0;
+    padding: 10px 12px; border-radius: 14px;
     border: 1px solid rgba(250, 246, 238, 0.18);
     background: rgba(16, 23, 23, 0.48);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     color: rgba(250, 246, 238, 0.78);
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
+    font-family: inherit; text-align: left; cursor: pointer; overflow: hidden;
     transition: transform 260ms var(--ease-expo), border-color 260ms var(--ease-expo), background-color 260ms var(--ease-expo);
   }
-  .chap-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(250, 246, 238, 0.42);
-    background: rgba(20, 29, 29, 0.68);
-  }
+  .chap-card:hover { transform: translateY(-3px); border-color: rgba(250, 246, 238, 0.42); background: rgba(20, 29, 29, 0.68); }
   .chap-card.active {
-    background: rgba(250, 246, 238, 0.16);
-    border-color: #E2BE7A;
-    color: #FAF6EE;
+    background: rgba(250, 246, 238, 0.16); border-color: #E2BE7A; color: #FAF6EE;
     box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.5);
   }
   .chap-card::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 2px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
     background: linear-gradient(90deg, #E2BE7A, #C8442C);
-    transform: scaleX(0);
-    transform-origin: left;
+    transform: scaleX(0); transform-origin: left;
     transition: transform 420ms var(--ease-expo);
   }
   .chap-card.active::after { transform: scaleX(1); }
   .chap-thumb {
-    width: 58px; height: 42px; flex: none;
-    border-radius: 8px;
+    width: 58px; height: 42px; flex: none; border-radius: 8px;
     background-size: cover; background-position: center;
     border: 1px solid rgba(255, 255, 255, 0.22);
     transition: transform 360ms var(--ease-expo);
   }
   .chap-card:hover .chap-thumb { transform: scale(1.06); }
   .chap-meta { min-width: 0; flex: 1; }
-  .chap-top {
-    display: flex; align-items: baseline; gap: 6px;
-  }
-  .chap-no {
-    font-size: 11px; font-weight: 700; color: #E2BE7A; font-variant-numeric: tabular-nums;
-  }
+  .chap-top { display: flex; align-items: baseline; gap: 6px; }
+  .chap-no { font-size: 11px; font-weight: 700; color: #E2BE7A; font-variant-numeric: tabular-nums; }
   .chap-name {
-    font-family: var(--font-serif);
-    font-size: 15px; font-weight: 700; color: #FAF6EE;
+    font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: #FAF6EE;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .chap-desc {
-    display: block; margin-top: 2px;
-    font-size: 11.5px; color: rgba(250, 246, 238, 0.68);
+    display: block; margin-top: 2px; font-size: 11.5px; color: rgba(250, 246, 238, 0.68);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   /* =========================================================
-     2. MAIN EDITORIAL WORKSPACE (Interactive Journal + Map Stage)
+     2. MAIN EDITORIAL WORKSPACE
      ========================================================= */
   .shell {
     max-width: 1240px;
     margin: 0 auto;
     padding: 36px 20px calc(64px + env(safe-area-inset-bottom, 0px));
+    scroll-margin-top: 72px;
   }
 
-  /* Mobile view mode switch (Interactive Timeline vs Full Poster Map) */
-  .view-switch-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
+  .view-switch-wrap { display: flex; justify-content: center; margin-bottom: 22px; }
   .view-switch {
-    position: relative;
-    display: inline-grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--hairline);
-    width: 100%;
-    max-width: 340px;
+    position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+    padding: 4px; border-radius: 999px;
+    background: var(--bg-subtle); border: 1px solid var(--hairline);
+    width: 100%; max-width: 340px;
   }
   .vs-pill {
-    position: absolute;
-    top: 4px; left: 4px;
-    width: calc(50% - 4px);
-    height: calc(100% - 8px);
-    border-radius: 999px;
-    background: var(--celadon);
-    transition: transform 320ms var(--ease-expo);
-    pointer-events: none;
+    position: absolute; top: 4px; left: 4px;
+    width: calc(50% - 4px); height: calc(100% - 8px);
+    border-radius: 999px; background: var(--celadon);
+    transition: transform 320ms var(--ease-expo); pointer-events: none;
   }
   .view-switch[data-mode="map"] .vs-pill { transform: translateX(100%); }
   .vs-btn {
-    position: relative; z-index: 1;
-    min-height: 38px; padding: 0 14px;
-    border: 0; background: transparent;
-    color: var(--ink-soft);
-    font-family: inherit; font-size: 13px; font-weight: 600;
-    cursor: pointer;
+    position: relative; z-index: 1; min-height: 38px; padding: 0 14px;
+    border: 0; background: transparent; color: var(--ink-soft);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
     transition: color 220ms ease;
   }
   .vs-btn.active { color: var(--celadon-ink); }
 
   .workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start;
   }
 
-  /* Section editorial header */
+  .day-head-bar {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px;
+  }
   .sec-eyebrow {
     display: flex; align-items: center; gap: 10px;
     font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--celadon); font-variant-numeric: tabular-nums;
   }
-  .sec-eyebrow::before {
-    content: ""; width: 20px; height: 1.5px; background: var(--celadon);
-  }
+  .sec-eyebrow::before { content: ""; width: 20px; height: 1.5px; background: var(--celadon); }
   .sec-h2 {
-    margin: 8px 0 0;
-    font-family: var(--font-serif);
-    font-size: clamp(22px, 3vw, 28px);
-    font-weight: 700; line-height: 1.3; color: var(--ink);
-    text-wrap: balance;
+    margin: 8px 0 0; font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.3;
+    color: var(--ink); text-wrap: balance;
+  }
+
+  /* Day check-in progress pill */
+  .checkin-meter {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 12px; border-radius: 999px;
+    background: var(--bg-elevated); border: 1px solid var(--hairline);
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .checkin-meter.is-done {
+    border-color: var(--cinnabar); color: var(--cinnabar); background: var(--cinnabar-wash);
+  }
+  .cm-bar {
+    width: 54px; height: 5px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden;
+  }
+  .cm-fill {
+    width: 100%; height: 100%; background: var(--celadon);
+    transform-origin: left center; transform: scaleX(0);
+    transition: transform 360ms var(--ease-expo);
+  }
+  .checkin-meter.is-done .cm-fill { background: var(--cinnabar); }
+  .cm-reset {
+    border: 0; background: transparent; color: var(--ink-faint);
+    font-family: inherit; font-size: 11.5px; padding: 0 2px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .cm-reset:hover { color: var(--ink); }
+
+  /* Day 2 Slot Switcher (PM Recommended vs AM Slot) */
+  .slot-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--celadon-wash), var(--gold-wash));
+    border: 1px solid var(--hairline-strong);
+  }
+  .slot-box[hidden] { display: none; }
+  .slot-top {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px;
+    margin-bottom: 10px;
+  }
+  .slot-top strong {
+    font-family: var(--font-serif); font-size: 15px; color: var(--ink);
+  }
+  .slot-top span { font-size: 12px; color: var(--ink-soft); }
+  .slot-seg {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .slot-btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 10px 12px; border-radius: 11px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg-elevated); color: var(--ink);
+    font-family: inherit; text-align: left; cursor: pointer;
+    transition: transform 180ms var(--ease-expo), border-color 140ms ease, box-shadow 180ms ease;
+  }
+  .slot-btn:hover { transform: translateY(-1px); }
+  .slot-btn.active {
+    background: var(--celadon); border-color: var(--celadon); color: var(--celadon-ink);
+    box-shadow: 0 10px 22px -12px rgba(26, 75, 78, 0.55);
+  }
+  .slot-btn .sb-k { font-size: 11px; font-weight: 700; opacity: 0.85; }
+  .slot-btn .sb-v { font-family: var(--font-serif); font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .slot-alert {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    background: var(--cinnabar-wash); border-left: 3px solid var(--cinnabar);
+    font-size: 12.5px; color: var(--ink);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .slot-alert[hidden] { display: none; }
+  .slot-quick-btn {
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--cinnabar); background: var(--bg-elevated);
+    color: var(--cinnabar); font-family: inherit; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
   }
 
   /* Interactive Dining / Plan Picker Card */
   .picker-box {
-    margin-top: 22px;
-    padding: 18px;
-    border-radius: 18px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--hairline);
+    margin-top: 18px; padding: 18px; border-radius: 18px;
+    background: var(--bg-elevated); border: 1px solid var(--hairline);
     box-shadow: var(--shadow-card);
   }
   .picker-head {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;
     margin-bottom: 12px;
   }
-  .picker-head h3 {
-    margin: 0; font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--ink);
-  }
+  .picker-head h3 { margin: 0; font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--ink); }
   .picker-head span { font-size: 12px; color: var(--ink-soft); }
   .picker-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;
   }
   .pick-opt {
-    position: relative;
-    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-    padding: 12px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--hairline);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: inherit; text-align: left;
-    cursor: pointer;
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 12px 13px; border-radius: 12px;
+    border: 1px solid var(--hairline); background: var(--bg); color: var(--ink);
+    font-family: inherit; text-align: left; cursor: pointer;
     transition: transform 200ms var(--ease-expo), border-color 140ms ease, box-shadow 200ms var(--ease-expo);
   }
-  .pick-opt:hover {
-    transform: translateY(-2px);
-    border-color: var(--hairline-strong);
-  }
+  .pick-opt:hover { transform: translateY(-2px); border-color: var(--hairline-strong); }
   .pick-opt.selected {
-    background: var(--celadon);
-    border-color: var(--celadon);
-    color: var(--celadon-ink);
+    background: var(--celadon); border-color: var(--celadon); color: var(--celadon-ink);
     box-shadow: 0 10px 24px -10px rgba(26, 75, 78, 0.55);
   }
-  .pick-badge {
-    font-size: 11px; font-weight: 700;
-    color: var(--celadon);
-    letter-spacing: 0.02em;
-  }
+  .pick-badge { font-size: 11px; font-weight: 700; color: var(--celadon); letter-spacing: 0.02em; }
   .pick-opt.selected .pick-badge { color: color-mix(in srgb, var(--celadon-ink) 80%, transparent); }
-  .pick-name {
-    font-family: var(--font-serif); font-size: 14.5px; font-weight: 700; line-height: 1.35;
-  }
+  .pick-name { font-family: var(--font-serif); font-size: 14.5px; font-weight: 700; line-height: 1.35; }
   .picker-detail {
-    margin-top: 12px;
-    padding: 13px 15px;
-    border-radius: 12px;
-    background: var(--celadon-wash);
-    border-left: 3px solid var(--celadon);
-    animation: fadeSlide 300ms var(--ease-expo);
+    margin-top: 12px; padding: 13px 15px; border-radius: 12px;
+    background: var(--celadon-wash); border-left: 3px solid var(--celadon);
   }
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .picker-detail .pd-meta {
-    font-size: 12.5px; font-weight: 700; color: var(--celadon); margin-bottom: 4px;
-  }
-  .picker-detail p {
-    margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--ink);
-  }
+  .picker-detail .pd-meta { font-size: 12.5px; font-weight: 700; color: var(--celadon); margin-bottom: 4px; }
+  .picker-detail p { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--ink); }
 
-  /* Scrollytelling Ink Brush Timeline */
-  .timeline-wrap {
-    position: relative;
-    margin-top: 26px;
-    padding-left: 28px;
-  }
+  /* Scrollytelling Ink Brush Timeline with Check-in & Quick Nav */
+  .timeline-wrap { position: relative; margin-top: 24px; padding-left: 28px; }
   .tl-rail {
-    position: absolute;
-    left: 8px; top: 10px; bottom: 10px;
-    width: 2px;
-    background: var(--hairline);
-    border-radius: 2px;
-    overflow: hidden;
+    position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px;
+    background: var(--hairline); border-radius: 2px; overflow: hidden;
   }
   .tl-rail-fill {
     width: 100%; height: 100%;
     background: linear-gradient(180deg, var(--celadon) 0%, var(--gold) 65%, var(--cinnabar) 100%);
-    transform-origin: top center;
-    transform: scaleY(0.18);
-    will-change: transform;
+    transform-origin: top center; transform: scaleY(0.18); will-change: transform;
   }
-  .tl-list {
-    margin: 0; padding: 0; list-style: none;
-    display: flex; flex-direction: column; gap: 12px;
-  }
+  .tl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .tl-card {
-    position: relative;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--hairline);
-    transition: transform 420ms var(--ease-expo), opacity 420ms var(--ease-expo), border-color 220ms ease, box-shadow 220ms ease;
+    position: relative; padding: 14px 16px 12px; border-radius: 14px;
+    background: var(--bg-elevated); border: 1px solid var(--hairline);
+    transition: transform 380ms var(--ease-expo), opacity 380ms var(--ease-expo), border-color 200ms ease, box-shadow 200ms ease;
   }
-  .tl-card:hover {
-    border-color: var(--hairline-strong);
-    box-shadow: var(--shadow-card);
+  .tl-card:hover { border-color: var(--hairline-strong); box-shadow: var(--shadow-card); }
+  .tl-card.will-reveal { opacity: 0; transform: translateY(16px); }
+  .tl-card.is-visible { opacity: 1; transform: translateY(0); }
+  .tl-card.is-live-now {
+    border-color: var(--celadon);
+    box-shadow: 0 0 0 2px var(--celadon-wash), var(--shadow-card);
   }
-  .tl-card.will-reveal {
-    opacity: 0;
-    transform: translateY(18px);
+  .tl-card.is-checked {
+    border-color: color-mix(in srgb, var(--cinnabar) 32%, var(--hairline));
+    background: color-mix(in srgb, var(--bg-elevated) 92%, var(--cinnabar-wash));
   }
-  .tl-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .tl-card.is-checked .tl-title { opacity: 0.84; text-decoration: line-through; text-decoration-color: var(--cinnabar); }
+  .tl-card.is-checked .tl-note { opacity: 0.84; }
   .tl-dot {
-    position: absolute;
-    left: -26px; top: 19px;
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2.5px solid var(--celadon);
+    position: absolute; left: -26px; top: 19px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 2.5px solid var(--celadon);
     box-shadow: 0 0 0 4px var(--bg);
     transition: transform 260ms var(--ease-spring), background-color 220ms ease;
   }
   .tl-card.is-alert .tl-dot { border-color: var(--cinnabar); }
-  .tl-card:hover .tl-dot {
-    transform: scale(1.22);
-    background: var(--celadon);
-  }
-  .tl-card.is-alert:hover .tl-dot { background: var(--cinnabar); }
-  .tl-head {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  }
+  .tl-card.is-checked .tl-dot { background: var(--cinnabar); border-color: var(--cinnabar); }
+  .tl-card:hover .tl-dot { transform: scale(1.2); }
+  .tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .tl-time {
-    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-    color: var(--celadon);
+    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--celadon);
   }
   .tl-card.is-alert .tl-time { color: var(--cinnabar); }
-  .tl-title {
-    font-family: var(--font-serif);
-    font-size: 15.5px; font-weight: 700; color: var(--ink);
-  }
+  .tl-title { font-family: var(--font-serif); font-size: 15.5px; font-weight: 700; color: var(--ink); }
   .tl-tag {
-    margin-left: auto;
-    padding: 2px 8px; border-radius: 999px;
-    font-size: 11px; font-weight: 700;
-    background: var(--celadon-wash); color: var(--celadon);
+    margin-left: auto; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; background: var(--celadon-wash); color: var(--celadon);
   }
-  .tl-card.is-alert .tl-tag {
-    background: var(--cinnabar-wash); color: var(--cinnabar);
+  .tl-card.is-alert .tl-tag { background: var(--cinnabar-wash); color: var(--cinnabar); }
+  .tl-live-tag {
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--celadon); color: var(--celadon-ink);
   }
-  .tl-note {
-    margin: 6px 0 0;
-    font-size: 13.5px; line-height: 1.66; color: var(--ink-soft);
-  }
+  .tl-note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.66; color: var(--ink-soft); }
 
-  /* Framed Scroll Map Stage (with subtle 3D tilt on desktop hover) */
-  .map-col { min-width: 0; }
-  .map-stage-wrap {
-    perspective: 1200px;
+  /* Subtle per-node action row (Check-in / Copy / Amap / Locate on poster) */
+  .tl-actions {
+    margin-top: 10px; padding-top: 9px;
+    border-top: 1px dashed var(--hairline);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   }
-  .frame-mat {
-    position: relative;
-    padding: 12px;
-    border-radius: 22px;
-    background: var(--frame-mat);
+  .act-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 28px; padding: 0 9px; border-radius: 999px;
     border: 1px solid var(--hairline);
-    box-shadow: var(--shadow-poster);
-    transform-style: preserve-3d;
+    background: var(--bg); color: var(--ink-soft);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 140ms ease;
+  }
+  .act-chip:hover { border-color: var(--celadon); color: var(--celadon); }
+  .act-chip:active { transform: scale(0.95); }
+  .act-chip svg { width: 12px; height: 12px; flex: none; }
+  .act-chip.is-stamped {
+    border-color: var(--cinnabar); background: var(--cinnabar-wash); color: var(--cinnabar);
+  }
+  .act-chip.locate-btn { margin-left: auto; }
+
+  /* Framed Scroll Map Stage with Focus Band */
+  .map-col { min-width: 0; }
+  .map-stage-wrap { perspective: 1200px; }
+  .frame-mat {
+    position: relative; padding: 12px; border-radius: 22px;
+    background: var(--frame-mat); border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-poster); transform-style: preserve-3d;
     transition: transform 360ms var(--ease-expo), box-shadow 360ms var(--ease-expo);
     will-change: transform;
   }
@@ -718,27 +671,38 @@
   }
   .stage-btn:hover img { transform: scale(1.012); }
   .stage-btn img.is-switching { opacity: 0.35; }
+  .map-focus-band {
+    position: absolute; left: 4%; right: 4%; height: 14%; top: 30%;
+    border-radius: 12px;
+    border: 2px solid #E2BE7A;
+    background: rgba(226, 190, 122, 0.16);
+    box-shadow: 0 0 0 9999px rgba(14, 20, 21, 0.24), 0 8px 24px rgba(0, 0, 0, 0.24);
+    opacity: 0; pointer-events: none;
+    transition: opacity 320ms var(--ease-expo), top 420ms var(--ease-expo);
+  }
+  .map-focus-band.is-on { opacity: 1; }
+  .map-focus-label {
+    position: absolute; top: -13px; left: 12px;
+    padding: 2px 9px; border-radius: 999px;
+    background: #162120; color: #F4DEB0;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 700; line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
   .zoom-badge {
     position: absolute; right: 16px; bottom: 16px;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 9px 14px; border-radius: 999px;
     background: rgba(18, 28, 27, 0.84); color: #FAF6EE;
-    font-size: 12.5px; font-weight: 600;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-    pointer-events: none;
+    font-size: 12.5px; font-weight: 600; backdrop-filter: blur(8px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); pointer-events: none;
   }
   .zoom-badge svg { width: 15px; height: 15px; }
 
-  .map-actions {
-    margin-top: 14px;
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
+  .map-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    min-height: 44px; padding: 0 16px;
-    border-radius: 10px; border: 1px solid transparent;
-    font-family: inherit; font-size: 13.5px; font-weight: 600;
+    min-height: 44px; padding: 0 16px; border-radius: 10px;
+    border: 1px solid transparent; font-family: inherit; font-size: 13.5px; font-weight: 600;
     text-decoration: none; cursor: pointer; white-space: nowrap;
     transition: transform 180ms var(--ease-expo), background-color 160ms ease, color 160ms ease, border-color 160ms ease, filter 160ms ease;
   }
@@ -749,111 +713,145 @@
   .btn.secondary { background: var(--bg-elevated); color: var(--ink); border-color: var(--hairline-strong); }
   .btn.secondary:hover { background: var(--bg-subtle); }
 
-  /* Base address utility card */
   .base-strip {
-    margin-top: 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1px solid var(--hairline);
-    background: var(--bg-elevated);
+    margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--hairline); background: var(--bg-elevated);
   }
   .base-info { min-width: 0; }
   .base-info strong { display: block; font-size: 13.5px; color: var(--ink); }
   .base-info span { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
 
   /* =========================================================
-     3. PRE-TRIP CHECKLIST WITH ANIMATED SVG PROGRESS RING & SEAL
+     3. REACTIVE BUDGET ESTIMATOR (三日当地花销账簿)
+     ========================================================= */
+  .budget-section {
+    margin-top: 52px;
+    padding-top: 38px;
+    border-top: 1px solid var(--hairline);
+  }
+  .budget-card {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 20px;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-card);
+  }
+  .bg-controls { display: flex; flex-direction: column; gap: 14px; }
+  .bg-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    padding-bottom: 12px; border-bottom: 1px dashed var(--hairline);
+  }
+  .bg-row:last-child { padding-bottom: 0; border-bottom: 0; }
+  .bg-row-info strong { display: block; font-size: 13.5px; color: var(--ink); }
+  .bg-row-info span { display: block; font-size: 12px; color: var(--ink-soft); }
+  .seg-mini {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--bg-subtle); border: 1px solid var(--hairline); gap: 2px;
+  }
+  .seg-mini button {
+    min-height: 30px; padding: 0 11px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--ink-soft);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .seg-mini button.active { background: var(--celadon); color: var(--celadon-ink); }
+  .bg-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggle-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--hairline-strong); background: var(--bg); color: var(--ink-soft);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .toggle-pill.active {
+    border-color: var(--celadon); background: var(--celadon-wash); color: var(--celadon);
+  }
+  .bg-summary {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    padding: 18px; border-radius: 14px;
+    background: var(--celadon-wash); border: 1px solid var(--hairline);
+  }
+  .bg-total-label { font-size: 12px; font-weight: 700; color: var(--celadon); letter-spacing: 0.08em; }
+  .bg-total-num {
+    margin-top: 4px; font-family: var(--font-serif);
+    font-size: clamp(30px, 4vw, 40px); font-weight: 700; line-height: 1.1;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .bg-total-sub { font-size: 12px; color: var(--ink-soft); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .bg-breakdown {
+    margin: 6px 0 0; padding: 10px 0 0; list-style: none;
+    border-top: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  }
+  .bg-breakdown li { display: flex; justify-content: space-between; gap: 8px; }
+  .bg-breakdown strong { color: var(--ink); font-weight: 600; }
+
+  /* =========================================================
+     4. PRE-TRIP CHECKLIST
      ========================================================= */
   .checklist-section {
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid var(--hairline);
+    margin-top: 52px; padding-top: 38px; border-top: 1px solid var(--hairline);
   }
   .cl-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     margin-bottom: 22px;
   }
-  .cl-ring-wrap {
-    display: flex; align-items: center; gap: 14px;
-  }
-  .ring-box {
-    position: relative; width: 58px; height: 58px; flex: none;
-  }
+  .cl-ring-wrap { display: flex; align-items: center; gap: 14px; }
+  .ring-box { position: relative; width: 58px; height: 58px; flex: none; }
   .ring-box svg { width: 58px; height: 58px; transform: rotate(-90deg); }
   .ring-bg { fill: none; stroke: var(--bg-subtle); stroke-width: 4.5; }
   .ring-fg {
-    fill: none; stroke: var(--celadon); stroke-width: 4.5;
-    stroke-linecap: round;
-    stroke-dasharray: 150.8;
-    stroke-dashoffset: 150.8;
+    fill: none; stroke: var(--celadon); stroke-width: 4.5; stroke-linecap: round;
+    stroke-dasharray: 150.8; stroke-dashoffset: 150.8;
     transition: stroke-dashoffset 480ms var(--ease-expo);
   }
   .ring-num {
-    position: absolute; inset: 0;
-    display: grid; place-items: center;
-    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-    color: var(--ink);
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink);
   }
   .ready-seal {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 6px;
-    border: 1.5px solid var(--cinnabar);
-    color: var(--cinnabar);
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px;
+    border: 1.5px solid var(--cinnabar); color: var(--cinnabar);
     font-family: var(--font-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
-    opacity: 0; transform: scale(1.32) rotate(-6deg);
-    pointer-events: none;
+    opacity: 0; transform: scale(1.32) rotate(-6deg); pointer-events: none;
     transition: opacity 320ms ease, transform 480ms var(--ease-spring);
   }
-  .ready-seal.stamped {
-    opacity: 1; transform: scale(1) rotate(-3deg);
-  }
+  .ready-seal.stamped { opacity: 1; transform: scale(1) rotate(-3deg); }
 
   .todo-grid {
     margin: 0; padding: 0; list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px;
   }
   .todo-item label {
     display: flex; align-items: flex-start; gap: 12px; height: 100%;
-    padding: 15px 16px;
-    border-radius: 14px;
-    border: 1px solid var(--hairline);
-    background: var(--bg-elevated);
-    cursor: pointer;
+    padding: 15px 16px; border-radius: 14px;
+    border: 1px solid var(--hairline); background: var(--bg-elevated); cursor: pointer;
     transition: transform 220ms var(--ease-expo), border-color 200ms ease, opacity 220ms ease, box-shadow 220ms ease;
   }
-  .todo-item label:hover {
-    transform: translateY(-2px);
-    border-color: var(--hairline-strong);
-    box-shadow: var(--shadow-card);
-  }
+  .todo-item label:hover { transform: translateY(-2px); border-color: var(--hairline-strong); box-shadow: var(--shadow-card); }
   .todo-item input[type="checkbox"] {
     appearance: none; -webkit-appearance: none; flex: none;
-    width: 21px; height: 21px; margin: 2px 0 0;
-    border-radius: 6px; border: 1.5px solid var(--hairline-strong);
-    background: var(--bg);
+    width: 21px; height: 21px; margin: 2px 0 0; border-radius: 6px;
+    border: 1.5px solid var(--hairline-strong); background: var(--bg);
     display: grid; place-content: center; cursor: pointer;
     transition: background-color 200ms ease, border-color 200ms ease, transform 240ms var(--ease-spring);
   }
   .todo-item input[type="checkbox"]::after {
     content: ""; width: 10px; height: 6px;
-    border-left: 2px solid var(--celadon-ink);
-    border-bottom: 2px solid var(--celadon-ink);
+    border-left: 2px solid var(--celadon-ink); border-bottom: 2px solid var(--celadon-ink);
     transform: rotate(-45deg) scale(0); margin-top: -2px;
     transition: transform 240ms var(--ease-spring);
   }
-  .todo-item input[type="checkbox"]:checked {
-    background: var(--celadon); border-color: var(--celadon); transform: scale(1.06);
-  }
+  .todo-item input[type="checkbox"]:checked { background: var(--celadon); border-color: var(--celadon); transform: scale(1.06); }
   .todo-item input[type="checkbox"]:checked::after { transform: rotate(-45deg) scale(1); }
   .todo-body { flex: 1; min-width: 0; }
   .todo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .todo-tag {
-    padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 700;
-    background: var(--celadon-wash); color: var(--celadon);
-  }
+  .todo-tag { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; background: var(--celadon-wash); color: var(--celadon); }
   .todo-tag.is-urgent { background: var(--cinnabar-wash); color: var(--cinnabar); }
   .todo-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
   .todo-detail { margin: 5px 0 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); }
@@ -861,21 +859,20 @@
   .todo-item.done .todo-title { text-decoration: line-through; }
 
   footer {
-    margin-top: 48px; padding-top: 18px;
-    border-top: 1px solid var(--hairline);
+    margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--hairline);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
     font-size: 12px; color: var(--ink-faint);
   }
 
-  /* Native accessible HD Lightbox (<dialog>) */
+  /* =========================================================
+     5. ENHANCED HD LIGHTBOX (Multi-step Zoom + Drag-to-Pan + Quick Jump)
+     ========================================================= */
   dialog.lightbox {
     width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
     margin: 0; padding: 0; border: 0;
-    background: rgba(10, 15, 16, 0.96); color: #F2ECE0; overflow: hidden;
+    background: #0A0F10; color: #F2ECE0; overflow: hidden;
   }
-  dialog.lightbox[open] { animation: lbOpen 260ms var(--ease-expo); }
-  @keyframes lbOpen { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-  dialog.lightbox::backdrop { background: rgba(10, 15, 16, 0.92); }
+  dialog.lightbox::backdrop { background: #0A0F10; }
   .lb-shell { display: flex; flex-direction: column; width: 100%; height: 100%; }
   .lb-bar {
     flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -887,23 +884,93 @@
     min-width: 0; font-family: var(--font-serif); font-size: 14.5px; font-weight: 700;
     color: #F2ECE0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .lb-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+  .lb-tools { display: flex; align-items: center; gap: 6px; flex: none; }
   .lb-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 38px; padding: 0 12px; border-radius: 999px;
+    min-height: 36px; padding: 0 11px; border-radius: 999px;
     border: 1px solid rgba(242, 236, 224, 0.24);
     background: rgba(242, 236, 224, 0.08);
-    color: #F2ECE0; font-family: inherit; font-size: 12.5px; font-weight: 600;
-    text-decoration: none; cursor: pointer;
+    color: #F2ECE0; font-family: inherit; font-size: 12px; font-weight: 600;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .lb-btn:hover { background: rgba(242, 236, 224, 0.16); }
   .lb-btn[aria-pressed="true"] { background: #E2BE7A; border-color: #E2BE7A; color: #162120; }
-  .lb-canvas { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 16px 12px 36px; text-align: center; }
+  .lb-zoom-readout {
+    min-width: 44px; text-align: center; font-size: 12px; font-weight: 700;
+    color: #E2BE7A; font-variant-numeric: tabular-nums;
+  }
+  .lb-canvas {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
+    padding: 16px 12px 68px; text-align: center; position: relative;
+  }
+  .lb-canvas.can-pan { cursor: grab; }
+  .lb-canvas.is-panning { cursor: grabbing; user-select: none; }
   .lb-canvas img {
     display: inline-block; width: 100%; max-width: 920px; height: auto;
-    border-radius: 10px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); cursor: zoom-in;
+    border-radius: 10px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    transition: width 220ms var(--ease-expo);
+    -webkit-user-drag: none; user-select: none;
   }
-  .lb-canvas.is-zoomed img { width: 1080px; max-width: none; cursor: zoom-out; }
+  .lb-jump-bar {
+    position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 8px; border-radius: 999px;
+    background: rgba(15, 22, 23, 0.9);
+    border: 1px solid rgba(242, 236, 224, 0.2);
+    backdrop-filter: blur(10px);
+    z-index: 5;
+  }
+  .lb-jump {
+    min-height: 30px; padding: 0 10px; border: 0; border-radius: 999px;
+    background: transparent; color: #F2ECE0;
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .lb-jump:hover { background: rgba(226, 190, 122, 0.22); color: #F4DEB0; }
+
+  /* =========================================================
+     6. DECISION SHARE CARD DIALOG (拍板方案与同行人同步)
+     ========================================================= */
+  dialog.plan-dialog {
+    width: min(520px, calc(100vw - 24px));
+    max-height: calc(100dvh - 36px);
+    padding: 0; border: 1px solid var(--hairline-strong); border-radius: 20px;
+    background: var(--bg-elevated); color: var(--ink);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  dialog.plan-dialog::backdrop {
+    background: rgba(12, 18, 18, 0.72); backdrop-filter: blur(6px);
+  }
+  .pd-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 36px); }
+  .pd-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 20px 14px; border-bottom: 1px solid var(--hairline);
+  }
+  .pd-head h3 { margin: 0; font-family: var(--font-serif); font-size: 19px; color: var(--ink); }
+  .pd-close {
+    width: 34px; height: 34px; border-radius: 999px;
+    border: 1px solid var(--hairline-strong); background: var(--bg);
+    color: var(--ink); font-size: 16px; cursor: pointer;
+  }
+  .pd-body { padding: 16px 20px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+  .pd-lead { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .pd-list {
+    margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .pd-list li {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  .pd-list .pdl-k { color: var(--ink-soft); flex: none; }
+  .pd-list .pdl-v { font-weight: 700; color: var(--ink); text-align: right; }
+  .pd-foot {
+    padding: 14px 20px 18px; border-top: 1px solid var(--hairline);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
 
   .toast {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
@@ -912,38 +979,37 @@
     background: var(--ink); color: var(--bg-elevated);
     font-size: 13px; font-weight: 600;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    opacity: 0; pointer-events: none; z-index: 120;
+    opacity: 0; pointer-events: none; z-index: 140;
+    max-width: calc(100vw - 32px); text-align: center;
     transition: opacity 220ms var(--ease-expo), transform 280ms var(--ease-expo);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* Desktop Two-Column Split (Journal Left + Sticky Framed Poster Right) */
   @media (min-width: 1024px) {
     .view-switch-wrap { display: none; }
-    .workspace {
-      grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
-      gap: 44px;
-    }
-    .map-col {
-      position: sticky;
-      top: 78px;
-    }
+    .workspace { grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr); gap: 44px; }
+    .map-col { position: sticky; top: 78px; }
     .journal-col, .map-col { display: block !important; }
   }
-
-  /* Mobile view mode toggle */
   @media (max-width: 1023px) {
     .workspace[data-view="journal"] .map-col { display: none; }
     .workspace[data-view="map"] .journal-col { display: none; }
+    .budget-card { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 720px) {
-    .topbar { padding-left: 14px; padding-right: 14px; }
+    .topbar { padding-left: 8px; padding-right: 8px; gap: 4px; }
     .tb-title { display: none; }
+    .tb-seal { width: 24px; height: 24px; font-size: 12px; }
+    .tb-nav { gap: 2px; padding: 2px; }
+    .tb-day { padding: 0 7px; font-size: 11px; min-height: 28px; }
+    .tb-tools { gap: 4px; }
+    .tb-btn { padding: 0 8px; min-width: 32px; min-height: 32px; font-size: 11px; gap: 3px; }
+    .tb-btn .tb-hide-xs { display: none; }
     .hero { min-height: 540px; }
     .hero-inner { padding: 92px 16px 20px; }
-    .hero-kicker-row { padding-right: 48px; gap: 6px 12px; font-size: 12px; }
-    .hero-vertical { top: 68px; right: 12px; }
+    .hero-kicker-row { padding-right: 48px; gap: 6px 10px; font-size: 12px; }
+    .hero-vertical { top: 76px; right: 12px; }
     .v-poem { font-size: 20px; letter-spacing: 0.24em; padding: 8px 6px; }
     .v-sub { display: none; }
     .chapter-strip { gap: 8px; margin-top: 24px; }
@@ -951,18 +1017,22 @@
     .chap-thumb { width: 100%; height: 48px; }
     .chap-desc { display: none; }
     .shell { padding: 24px 14px 52px; }
+    .slot-seg { grid-template-columns: minmax(0, 1fr); }
     .picker-box { padding: 14px; }
     .picker-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .pick-opt { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; }
     .pick-badge { order: 2; flex: none; }
     .pick-name { order: 1; font-size: 14px; }
+    .act-chip.locate-btn { margin-left: 0; }
     .todo-grid { grid-template-columns: minmax(0, 1fr); }
     .base-strip { flex-wrap: wrap; }
     .base-strip .btn { width: 100%; }
+    .pd-foot { grid-template-columns: minmax(0, 1fr); }
     .lb-caption { display: none; }
-    .lb-bar { padding-left: 10px; padding-right: 10px; }
-    .lb-tools { width: 100%; justify-content: space-between; gap: 5px; }
-    .lb-btn { padding: 0 9px; font-size: 12px; }
+    .lb-bar { padding-left: 8px; padding-right: 8px; }
+    .lb-tools { width: 100%; justify-content: space-between; gap: 3px; }
+    .lb-btn { padding: 0 7px; font-size: 11px; min-height: 32px; }
+    .lb-zoom-readout { min-width: 32px; font-size: 11px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -987,9 +1057,13 @@
     <button class="tb-day" data-day="3" type="button">03 古镇</button>
   </nav>
   <div class="tb-tools">
+    <button class="tb-btn accent" id="openPlanBtn" type="button" aria-label="打开拍板方案分享卡">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+      <span>拍板单</span>
+    </button>
     <button class="tb-btn" id="themeToggle" type="button" aria-label="切换宣纸日间与西湖夜读模式" aria-pressed="false">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <span id="themeLabel">夜读</span>
+      <span class="tb-hide-xs" id="themeLabel">夜读</span>
     </button>
   </div>
   <div class="scroll-ribbon" id="scrollRibbon" aria-hidden="true"></div>
@@ -997,9 +1071,9 @@
 
 <section class="hero" id="heroTop" aria-label="当章主题封面">
   <div class="hero-backdrop" id="heroBackdrop">
-    <div class="hero-slide is-active" data-hero="1" style="background-image:url('hero_day1.jpg?v=20261229v8')"></div>
-    <div class="hero-slide" data-hero="2" style="background-image:url('hero_day2.jpg?v=20261229v8')"></div>
-    <div class="hero-slide" data-hero="3" style="background-image:url('hero_day3.jpg?v=20261229v8')"></div>
+    <div class="hero-slide is-active" data-hero="1" style="background-image:url('hero_day1.jpg?v=20261229v9')"></div>
+    <div class="hero-slide" data-hero="2" style="background-image:url('hero_day2.jpg?v=20261229v9')"></div>
+    <div class="hero-slide" data-hero="3" style="background-image:url('hero_day3.jpg?v=20261229v9')"></div>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -1014,7 +1088,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span id="heroDate">2027.01.01 · 周五</span>
       <span id="heroCoords">30.24°N 120.14°E · 日落 17:07</span>
-      <span>在线交互画册</span>
+      <span class="trip-status-pill" id="tripStatusPill"><span class="live-dot" aria-hidden="true"></span><span id="tripStatusText">2027 岁首杭州行</span></span>
     </div>
     <h1 class="hero-title" id="heroTitle"><span class="mask-line"><span>钱王祠登岛，赴一场雷峰夕照</span></span></h1>
     <p class="hero-sub" id="heroSub">午饭速吃不耽误 · 钱王祠联网通票登岛 · 13:30 红线保 17:07 日落 · 热鸡锅或滨江灯光秀</p>
@@ -1031,21 +1105,21 @@
 
     <div class="chapter-strip" role="tablist" aria-label="选择三日行程章节">
       <button class="chap-card active" role="tab" aria-selected="true" data-day="1" type="button">
-        <span class="chap-thumb" style="background-image:url('hero_day1.jpg?v=20261229v8')" aria-hidden="true"></span>
+        <span class="chap-thumb" style="background-image:url('hero_day1.jpg?v=20261229v9')" aria-hidden="true"></span>
         <span class="chap-meta">
           <span class="chap-top"><span class="chap-no">01</span><span class="chap-name">湖山游船</span></span>
           <span class="chap-desc">钱王祠 · 三潭 · 雷峰塔</span>
         </span>
       </button>
       <button class="chap-card" role="tab" aria-selected="false" data-day="2" type="button">
-        <span class="chap-thumb" style="background-image:url('hero_day2.jpg?v=20261229v8')" aria-hidden="true"></span>
+        <span class="chap-thumb" style="background-image:url('hero_day2.jpg?v=20261229v9')" aria-hidden="true"></span>
         <span class="chap-meta">
           <span class="chap-top"><span class="chap-no">02</span><span class="chap-name">北高峰灵隐</span></span>
           <span class="chap-desc">爬山 · 灵顺寺 · 德寿宫</span>
         </span>
       </button>
       <button class="chap-card" role="tab" aria-selected="false" data-day="3" type="button">
-        <span class="chap-thumb" style="background-image:url('hero_day3.jpg?v=20261229v8')" aria-hidden="true"></span>
+        <span class="chap-thumb" style="background-image:url('hero_day3.jpg?v=20261229v9')" aria-hidden="true"></span>
         <span class="chap-meta">
           <span class="chap-top"><span class="chap-no">03</span><span class="chap-name">西兴返程</span></span>
           <span class="chap-desc">古镇 · 网红菜场 · T3</span>
@@ -1066,8 +1140,39 @@
 
   <div class="workspace" id="workspace" data-view="journal">
     <section class="journal-col" aria-live="polite">
-      <div class="sec-eyebrow" id="dayEyebrow">DAY 01 · 湖山线 · 12 个节点</div>
-      <h2 class="sec-h2" id="dayHeading">钱王祠登岛，赴一场雷峰夕照</h2>
+      <div class="day-head-bar">
+        <div>
+          <div class="sec-eyebrow" id="dayEyebrow">DAY 01 · 湖山线 · 12 个节点</div>
+          <h2 class="sec-h2" id="dayHeading">钱王祠登岛，赴一场雷峰夕照</h2>
+        </div>
+        <div class="checkin-meter" id="checkinMeter">
+          <span id="checkinText">已走过 0/12</span>
+          <span class="cm-bar" aria-hidden="true"><span class="cm-fill" id="checkinFill"></span></span>
+          <button class="cm-reset" id="checkinReset" type="button" hidden>重置</button>
+        </div>
+      </div>
+
+      <!-- Day 2 AM/PM Slot Live Timeline Switcher -->
+      <div class="slot-box" id="slotBox" hidden>
+        <div class="slot-top">
+          <strong>飞来峰预约场次（联动时刻表）</strong>
+          <span>点选你的预约场次，下方 12 个时间点自动重算</span>
+        </div>
+        <div class="slot-seg" role="group" aria-label="选择飞来峰预约场次">
+          <button class="slot-btn active" type="button" data-slot="pm" aria-pressed="true">
+            <span class="sb-k">推荐 · 不赶早不看表</span>
+            <span class="sb-v">下午场（12:00 后入园 · 07:30 起）</span>
+          </button>
+          <button class="slot-btn" type="button" data-slot="am" aria-pressed="false">
+            <span class="sb-k">吃江南驿 + 喝茶必选</span>
+            <span class="sb-v">上午场（12:00 前入园 · 06:40 起）</span>
+          </button>
+        </div>
+        <div class="slot-alert" id="slotAlert" hidden>
+          <span>提示：江南驿午市 14:00 截单，下午场逛完灵隐出山吃不上。</span>
+          <button class="slot-quick-btn" id="switchToAmBtn" type="button">一键切上午场</button>
+        </div>
+      </div>
 
       <div class="picker-box" id="pickerBox">
         <div class="picker-head">
@@ -1091,7 +1196,10 @@
       <div class="map-stage-wrap">
         <div class="frame-mat" id="frameMat">
           <button class="stage-btn" id="stageBtn" type="button" aria-label="全屏高清放大查看当日长卷地图">
-            <img id="posterImg" src="day1.jpg?v=20261229v8" alt="Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图" width="1080" height="2480">
+            <img id="posterImg" src="day1.jpg?v=20261229v9" alt="Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图" width="1080" height="2480">
+            <span class="map-focus-band" id="mapFocusBand" aria-hidden="true">
+              <span class="map-focus-label" id="mapFocusLabel">主图定位</span>
+            </span>
             <span class="zoom-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
               点图放大看细节
@@ -1103,9 +1211,9 @@
       <div class="map-actions">
         <button class="btn primary" id="openLightboxBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-          1:1 高清巡览
+          自由缩放巡览
         </button>
-        <a class="btn secondary" id="saveImgBtn" href="day1.jpg?v=20261229v8" download="Day1_西湖环线_钱王祠登岛_手机版.jpg">
+        <a class="btn secondary" id="saveImgBtn" href="day1.jpg?v=20261229v9" download="Day1_西湖环线_钱王祠登岛_手机版.jpg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           保存长图
         </a>
@@ -1123,6 +1231,60 @@
       </div>
     </aside>
   </div>
+
+  <!-- Reactive Per-Person Trip Budget Estimator -->
+  <section class="budget-section" id="budgetSec" aria-labelledby="budgetHeading">
+    <div class="sec-eyebrow">TRIP LEDGER · 实时联动你的方案</div>
+    <h2 class="sec-h2" id="budgetHeading">三日落地花销速算（不含机票与住宿）</h2>
+    <div class="budget-card">
+      <div class="bg-controls">
+        <div class="bg-row">
+          <div class="bg-row-info">
+            <strong>同行人数（打车费用自动平摊）</strong>
+            <span>机场往返 + 市内短途打车按总价均摊，地铁与餐饮按人头计算</span>
+          </div>
+          <div class="seg-mini" id="partySizeSeg" role="group" aria-label="选择同行人数">
+            <button type="button" data-party="1">1 人</button>
+            <button type="button" data-party="2" class="active">2 人</button>
+            <button type="button" data-party="3">3 人</button>
+            <button type="button" data-party="4">4 人</button>
+          </div>
+        </div>
+        <div class="bg-row">
+          <div class="bg-row-info">
+            <strong>Day 2 老城晚餐档位</strong>
+            <span>十五奎巷稳妥馆子 vs 私房海鲜体验</span>
+          </div>
+          <div class="seg-mini" id="d2DinnerSeg" role="group" aria-label="选择Day 2晚餐档位">
+            <button type="button" data-dinner="std" class="active">新周记/啫卤爷 ¥90</button>
+            <button type="button" data-dinner="lux">江南渔哥 ¥400</button>
+          </div>
+        </div>
+        <div class="bg-row">
+          <div class="bg-row-info">
+            <strong>按需开关项</strong>
+            <span>自动同步上方 Day 1 晚餐、Day 2 场次与午餐三选一</span>
+          </div>
+          <div class="bg-toggles">
+            <button type="button" class="toggle-pill active" id="optCableCar" aria-pressed="true">北高峰索道下行 ¥20</button>
+            <button type="button" class="toggle-pill" id="optTeaHouse" aria-pressed="false">大井巷老茶馆 ¥45</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-summary">
+        <div>
+          <div class="bg-total-label">预计人均落地花销</div>
+          <div class="bg-total-num" id="budgetPerPerson">¥488</div>
+          <div class="bg-total-sub" id="budgetGroupTotal">2 人合计约 ¥976</div>
+        </div>
+        <ul class="bg-breakdown" id="budgetBreakdown"></ul>
+        <button class="btn primary" id="openPlanBtn2" type="button" style="min-height:40px;font-size:13px;">
+          生成拍板清单发给同行人
+        </button>
+      </div>
+    </div>
+  </section>
 
   <section class="checklist-section" id="checklistSec" aria-labelledby="todoHeading">
     <div class="cl-header">
@@ -1220,10 +1382,11 @@
 
   <footer>
     <span>营业时间、游船班次与元旦限行以出发当天地图及官方公告为准</span>
-    <span>底图 © 高德地图 · 2027 临安冬纪三日手账</span>
+    <span>底图 © 高德地图 · 2027 临安冬纪三日手账 · 在线交互画册</span>
   </footer>
 </main>
 
+<!-- Enhanced Lightbox with Multi-level Zoom, Drag-to-Pan & Zone Jump -->
 <dialog class="lightbox" id="lightbox" aria-label="高清行程地图查看器">
   <div class="lb-shell">
     <div class="lb-bar">
@@ -1231,13 +1394,39 @@
       <div class="lb-tools">
         <button class="lb-btn" id="lbPrevBtn" type="button">上一天</button>
         <button class="lb-btn" id="lbNextBtn" type="button">下一天</button>
-        <button class="lb-btn" id="lbZoomToggle" type="button" aria-pressed="false">1:1 放大细节</button>
-        <a class="lb-btn" id="lbRawLink" href="day1_hd.jpg?v=20261229v8" target="_blank" rel="noopener">新窗口</a>
+        <button class="lb-btn" id="lbZoomOut" type="button" aria-label="缩小">－</button>
+        <span class="lb-zoom-readout" id="lbZoomReadout">适配</span>
+        <button class="lb-btn" id="lbZoomIn" type="button" aria-label="放大">＋</button>
+        <a class="lb-btn" id="lbRawLink" href="day1_hd.jpg?v=20261229v9" target="_blank" rel="noopener">原图</a>
         <button class="lb-btn" id="lbCloseBtn" type="button">关闭</button>
       </div>
     </div>
     <div class="lb-canvas" id="lbCanvas">
       <img id="lbImg" alt="Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图" width="1080" height="2480">
+      <div class="lb-jump-bar" role="group" aria-label="快速跳转海报表区">
+        <button class="lb-jump" type="button" data-jump="0.06">主图上区</button>
+        <button class="lb-jump" type="button" data-jump="0.34">核心景点</button>
+        <button class="lb-jump" type="button" data-jump="0.65">接驳示意</button>
+        <button class="lb-jump" type="button" data-jump="0.82">底部时间轴</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Decision Sync Share Card Dialog -->
+<dialog class="plan-dialog" id="planDialog" aria-labelledby="planDialogTitle">
+  <div class="pd-shell">
+    <div class="pd-head">
+      <h3 id="planDialogTitle">我们的 2027 杭州拍板单</h3>
+      <button class="pd-close" id="closePlanBtn" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="pd-body">
+      <p class="pd-lead">你当前选好的方案会打包进专属链接里，发微信给同行人点开即可直接同步你的选择。</p>
+      <ul class="pd-list" id="planSummaryList"></ul>
+    </div>
+    <div class="pd-foot">
+      <button class="btn primary" id="copySyncLinkBtn" type="button">复制同步链接</button>
+      <button class="btn secondary" id="copyTextSummaryBtn" type="button">复制微信群摘要</button>
     </div>
   </div>
 </dialog>
@@ -1246,7 +1435,7 @@
 
 <script>
   const EMBEDDED = false;
-  const DATA = {"1":{"num":"01","roman":"CHAPTER I","verticalTag":"湖山夕照","dateLabel":"2027.01.01 · 周五","coords":"30.24°N 120.14°E · 日落 17:07","tabShort":"湖山游船","tabSub":"钱王祠 · 三潭 · 雷峰塔","theme":"湖山线 · 12 个节点","title":"钱王祠登岛，赴一场雷峰夕照","subtitle":"午饭速吃不耽误 · 钱王祠联网通票登岛 · 13:30 红线保 17:07 日落 · 热鸡锅或滨江灯光秀","hero":"hero_day1.jpg?v=20261229v8","jpg":"day1.jpg?v=20261229v8","hd":"day1_hd.jpg?v=20261229v8","dlName":"Day1_西湖环线_钱王祠登岛_手机版.jpg","alt":"Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图","pickerTitle":"晚间双方案自由切换","pickerHint":"17:00 在雷峰塔上查湖滨排号与风力，排超 1h 或起大风直接切 Plan B","pickerKey":"d1-evening","pickerOptions":[{"id":"hubin","badge":"Plan A · 湖滨热闹派","name":"湖滨热鸡锅 / 傣菜 + 音乐喷泉","meta":"步行或公交赴湖滨 · 17:00 在雷峰塔上先远程取号","desc":"首选一席地本地鸡窝（2026 必吃榜热锅，零度天绝配）、不老里或浩海火烧云傣家菜（高德全城第 3，in77 E区）；想省时间简餐选伍子面馆。19:30 顺看三公园音乐喷泉（大风可能停演，湖边风硬备齐帽围暖贴）。"},{"id":"binjiang","badge":"Plan B · 滨江松弛派","name":"回滨江吃乔村二十八道 + 奥体灯光秀","meta":"湖滨排超 1h 或大风天首选 · 离住处超近","desc":"若 17:00 塔上查点评湖滨排队超 1 小时或风太大劝退，下雷峰塔直接过江回滨江吃乔村二十八道（2026 必吃榜），饭后沿江看 19:30 奥体钱塘江灯光秀，看完几分钟回世茂智慧之门暖和休息。"}],"timeline":[{"time":"10:50","title":"萧山机场 T3 落地取行李","note":"打车走机场公路约 25 分钟直达滨江住处。"},{"time":"12:00","title":"滨江区世茂智慧之门 C 栋","note":"快速存包或办入住，出门前把帽子、围巾、暖宝宝装进随身包（下午全程临水风硬）。","tag":"带帽围暖贴","alert":true},{"time":"12:25","title":"午饭速吃别等大餐","note":"别去星光大道正餐馆子等位！楼下便利店/简餐垫口，或直接坐地铁进城到吴山广场吃碗 15 分钟搞定的伍子/慧娟面馆，把胃留给晚上。","tag":"速吃提速"},{"time":"13:10","title":"地铁星民站进城 · 盯紧 13:30 红线","note":"步行约 7 分钟到 6 号线星民站换 7 号线至吴山广场 C 口。13:30 前抵城照原计划登岛；若航班晚点超 14:00 才到城里，果断舍弃登岛直奔花港+雷峰塔！","tag":"14:00 红线","alert":true},{"time":"13:45","title":"钱王祠码头上船","note":"避开一公园 1–2 小时大长队！提前在公众号买含上岛通票（55/70 元），联网通用。","tag":"避排队","alert":true},{"time":"14:00","title":"登三潭印月 · 小瀛洲","note":"冬季约 17:00 末班离岛；务必 15:00 前走「花港方向」离岛队上船。"},{"time":"15:20","title":"花港观鱼漫步","note":"东门出步行约 15 分钟即达雷峰塔，元旦南山路极堵，步行远快于打车。"},{"time":"16:15","title":"雷峰塔看 17:07 冬日日落","note":"提前买 40 元电子票；冬季 17:00 停止入园、17:30 闭园，绝不能迟到。","tag":"17:00 停入","alert":true},{"time":"17:15","title":"长桥公园拍夕照剪影","note":"关键动作：17:00 在雷峰塔上立刻查湖滨点评排号；若排超 1h 或起大风，直接切回滨江 Plan B！","tag":"查号切方案","alert":true},{"time":"17:50","title":"晚餐 · Plan A / Plan B 二选一","note":"湖滨热鸡锅/不老里/浩海火烧云，或怕挤直接回滨江吃乔村二十八道。"},{"time":"19:30","title":"湖滨音乐喷泉 / 滨江奥体灯光秀","note":"湖滨三公园喷泉遇大风可能停演；滨江沿江看灯光秀视野更开阔。"},{"time":"20:20","title":"返回滨江世茂智慧之门 C 栋","note":"早点休息，养精蓄锐准备明天爬北高峰！"}]},"2":{"num":"02","roman":"CHAPTER II","verticalTag":"北峰问禅","dateLabel":"2027.01.02 · 周六","coords":"30.24°N 120.09°E · 1399 级台阶","tabShort":"北高峰灵隐","tabSub":"爬山 · 灵顺寺 · 德寿宫","theme":"爬山礼佛与老城 · 12 个节点","title":"晨登北高峰，午后寻宋韵","subtitle":"先爬北高峰拜财神 · 优先约飞来峰下午场更从容 · 午餐三选一 · 免预约德寿宫","hero":"hero_day2.jpg?v=20261229v8","jpg":"day2.jpg?v=20261229v8","hd":"day2_hd.jpg?v=20261229v8","dlName":"Day2_灵隐永福与老城夜游_手机版.jpg","alt":"Day 2 爬北高峰灵顺寺、灵隐寺、永福素面、德寿宫与十五奎巷行程地图","pickerTitle":"Day 2 午餐自由三选一","pickerHint":"点选一家提前看适配场次与红线：走下午场最顺 ① / ③，想吃 ② 须约上午场","pickerKey":"d2-lunch","pickerOptions":[{"id":"yongfu","badge":"① 山内最顺 · 上/下午场皆宜","name":"永福寺 · 福泉素面","meta":"飞来峰景区内 · 人均 ¥20–30 · 十方苑平替","desc":"就在灵隐寺隔壁，零折返最省时！约下午场 12:00 刷证进园就能先吃碗热双菇素面/罗汉素斋。注意：灵隐十方苑已于 2025 年 8 月停业，别白找；寺外备选知竹或庆春朴门。"},{"id":"jiangnanyi","badge":"② 出山硬菜 · 须约上午场","name":"江南驿（西溪新座店）","meta":"西溪路 550 号 · 3 号线古荡新村 B 口 460m · 人均 ¥129","desc":"2026 宝藏榜、杭州椒麻鸡榜第 1（必点椒麻鸡、孜然菠菜、南乳仔排）。重要红线：午市 11:00–14:00 截单，想中午吃它须约上午场并 11:30 线上先取号；若超过 12:30 才出灵隐果断放弃改 ①/③，排到 13:30 后吃完跳过大井巷喝茶直奔德寿宫。"},{"id":"paomachang","badge":"③ 黄龙快餐 · 全天免长队","name":"跑马场三明治（曙光路店）","meta":"曙光路 122 号世贸 WTK · 3 号线黄龙洞 B 口 160m · 人均 ¥50","desc":"10:00 开门全天营业（费城奶酪牛肉三明治、和牛芝士堡，点评 90 抵 100 券）。无论上午场 12:30 出山还是下午场 14:45 出山，坐 3 号线到黄龙洞都能免排队快速吃肉回血，稳稳赶 16:30 前德寿宫。"}],"timeline":[{"time":"06:40","title":"起床早餐（约下午场可 07:30 起！）","note":"强烈推荐飞来峰改约下午场（12:00 后入园），可睡到 07:30 再出发彻底不焦虑；务必带身份证原件、穿防滑运动鞋、带保温杯与防风外套。","tag":"推荐下午场","alert":true},{"time":"07:05","title":"星民站转 3 号线换灵隐专线","note":"约下午场约 08:00 出发即可。元旦灵隐网约车限行至外围，坐地铁至黄龙 C 口或东岳 D 口转公交专线最稳。"},{"time":"08:25","title":"爬北高峰 → 灵顺寺（财神庙）","note":"北高峰索道口左侧步道爬 1399 级台阶（约 35–45 分钟），灵顺寺 8 元香花券现场买免预约；下午场 09:15–11:30 慢爬不看表。","tag":"爬山登顶"},{"time":"09:50","title":"原路步行或坐索道下山","note":"步行约 25 分或索道下行 20 元护膝；上午场红线：若 10:30 还没离顶，别省钱直接排索道下山保 12:00 刷证入园！切勿盲穿韬光寺山路。","tag":"10:30 红线","alert":true},{"time":"10:25","title":"刷身份证进飞来峰 → 灵隐寺","note":"须提前在「杭州灵隐飞来峰」小程序实名预约（不接当日约）：上午场 12:00 截止入园；下午场 12:00 后刷证进，12:00–14:30 从容逛完灵隐+永福。","tag":"必预约","alert":true},{"time":"11:55","title":"午餐自由三选一（看时间切）","note":"永福福泉素面（最顺）/ 古荡江南驿（11:30 先取号，超 12:30 出山果断放弃）/ 黄龙跑马场三明治（全天免长队）。详情点下方切换卡。","tag":"12:30 红线"},{"time":"13:20","title":"出山前往老城片区","note":"爬完北高峰坚决免走西线！下午场约 14:45 出山，乘 3 号线或公交直奔德寿宫（顺路黄龙洞可快吃跑马场三明治）。"},{"time":"14:00","title":"大井巷老茶馆歇脚回血 1 小时","note":"上午场逛完正好喝热茶缓腿；若走下午场或江南驿排队拖到 13:30 后，主动跳过本段直奔德寿宫。"},{"time":"15:10","title":"南宋德寿宫遗址博物馆","note":"散客已全面免预约！直接刷身份证或支付宝扫码入馆（16:30 停止入馆）。","tag":"免预约"},{"time":"16:30","title":"五柳巷 → 河坊街快过 → 十五奎巷","note":"16:30 先顺路去新周记取晚餐号，河坊街主街商业化重快步穿过即可。","tag":"先取号"},{"time":"18:00","title":"十五奎巷晚餐 + 鼓楼夜景","note":"新周记（稳妥）、江南渔哥（高德上城第 2，私房海鲜须提前电话约）、啫卤爷（必吃榜热煲）或复兴南街阿咪面馆。"},{"time":"20:15","title":"打车回滨江世茂智慧之门 C 栋","note":"结束充实又松弛的山城一日。"}]},"3":{"num":"03","roman":"CHAPTER III","verticalTag":"古镇烟火","dateLabel":"2027.01.03 · 周日","coords":"30.19°N 120.22°E · 起飞 19:20","tabShort":"西兴返程","tabSub":"古镇 · 网红菜场 · T3","theme":"运河与返程 · 13 个节点","title":"慢行浙东古运河，把烟火装进行囊","subtitle":"睡到自然醒退房存行李 · 11:30 趁早逛吃西兴菜场 · 16:15 从容赴萧山 T3","hero":"hero_day3.jpg?v=20261229v8","jpg":"day3.jpg?v=20261229v8","hd":"day3_hd.jpg?v=20261229v8","dlName":"Day3_西兴古镇菜场与返程_手机版.jpg","alt":"Day 3 西兴古镇、西兴农贸市场与萧山机场 T3 返程行程地图","pickerTitle":"Day 3 清晨节奏自选","pickerHint":"返程日想多睡一觉还是冲早起无人断桥？自由切换","pickerKey":"d3-morning","pickerOptions":[{"id":"sleep","badge":"推荐 · 懒人松弛版","name":"睡到自然醒 → 09:00 退房直奔西兴","meta":"前两天走了不少路 · 11:30 趁早逛菜场不扑空","desc":"09:00–09:45 悠闲退房并把行李寄存前台（避开 12:00 退房死线），10 点抵西兴古镇慢逛，11:30 趁早进西兴网红菜场抢强哥葱油饼、吃面馆，16:15 再去 T3 不在机场干等。"},{"id":"duanqiao","badge":"摄影彩蛋 · 07:00 早起版","name":"07:00 无人断桥白堤晨雾 → 回程西兴","meta":"约 20 分钟打车到断桥 · 出片率封神","desc":"若精神饱满且爱拍照，07:00 先打车直奔断桥残雪与白堤拍清晨无人湖雾（出门前先顺手把行李寄存前台），08:40 返程直去西兴古镇汇合主线，零冲突。"}],"timeline":[{"time":"09:00","title":"自然醒、退房并寄存行李","note":"出门前先退房存行李在前台，避免逛菜场超 12:00 退房线；摄影党可选 07:00 断桥彩蛋。","tag":"先退房"},{"time":"09:45","title":"前往西兴古镇","note":"从住处打车或星民站乘地铁仅约 10–15 分钟，就在滨江本地超近。"},{"time":"10:05","title":"铁岭关 → 官河路 → 屋子桥","note":"浙东运河源头老街，青石板、老屋与石桥原汁原味，人少安静好出片。"},{"time":"10:55","title":"过塘行码头专题陈列馆","note":"08:30–16:30 开放，周日正常开馆，免费了解千年运河转运史。"},{"time":"11:15","title":"永兴闸 → 西兴老街","note":"顺河散步 15 分钟直接接上西兴农贸市场，比原计划提早半小时更不容易卖空。"},{"time":"11:30","title":"西兴农贸市场趁早开吃","note":"① 第一时间冲强哥葱油饼防卖光 → ② 12:00 前吃桥头面馆/运河土菜馆少排队 → ③ Lemony 披萨/肉爸热砂锅 → ④ 12:30 萱萱冰爽屋开门视气温收尾（太冷直接跳过）。","tag":"11:30 趁早","alert":true},{"time":"13:30","title":"回世茂智慧之门取行李歇脚","note":"楼下暖和咖啡厅从容刷手机、整理行李，不用早早去候机厅干坐。"},{"time":"16:15","title":"出发赴萧山机场 T3","note":"平时机场公路约 25 分钟，元旦预留 45 分钟，17:00 抵 T3 依然提前 2 小时 20 分钟非常富余。","tag":"16:15 出发"},{"time":"17:00","title":"值机、安检、候机晚餐","note":"提前 2h20m 抵 T3，从容吃晚饭登机不干等。"},{"time":"19:20","title":"起飞返程","note":"带着西湖夕照、北峰山岚与运河烟火平安回家。"}]}};
+  const DATA = {"1":{"num":"01","roman":"CHAPTER I","isoDate":"2027-01-01","verticalTag":"湖山夕照","dateLabel":"2027.01.01 · 周五","coords":"30.24°N 120.14°E · 日落 17:07","tabShort":"湖山游船","tabSub":"钱王祠 · 三潭 · 雷峰塔","theme":"湖山线 · 12 个节点","title":"钱王祠登岛，赴一场雷峰夕照","subtitle":"午饭速吃不耽误 · 钱王祠联网通票登岛 · 13:30 红线保 17:07 日落 · 热鸡锅或滨江灯光秀","hero":"hero_day1.jpg?v=20261229v9","jpg":"day1.jpg?v=20261229v9","hd":"day1_hd.jpg?v=20261229v9","dlName":"Day1_西湖环线_钱王祠登岛_手机版.jpg","alt":"Day 1 钱王祠上船、三潭印月、花港观鱼与雷峰塔行程地图","pickerTitle":"晚间双方案自由切换","pickerHint":"17:00 在雷峰塔上查湖滨排号与风力，排超 1h 或起大风直接切 Plan B","pickerKey":"d1-evening","pickerOptions":[{"id":"hubin","short":"湖滨热鸡锅/傣菜 + 喷泉","badge":"Plan A · 湖滨热闹派","name":"湖滨热鸡锅 / 傣菜 + 音乐喷泉","meta":"步行或公交赴湖滨 · 17:00 在雷峰塔上先远程取号","desc":"首选一席地本地鸡窝（2026 必吃榜热锅，零度天绝配）、不老里或浩海火烧云傣家菜（高德全城第 3，in77 E区）；想省时间简餐选伍子面馆。19:30 顺看三公园音乐喷泉（大风可能停演，湖边风硬备齐帽围暖贴）。","cost":100},{"id":"binjiang","short":"回滨江乔村 + 奥体灯光秀","badge":"Plan B · 滨江松弛派","name":"回滨江吃乔村二十八道 + 奥体灯光秀","meta":"湖滨排超 1h 或大风天首选 · 离住处超近","desc":"若 17:00 塔上查点评湖滨排队超 1 小时或风太大劝退，下雷峰塔直接过江回滨江吃乔村二十八道（2026 必吃榜），饭后沿江看 19:30 奥体钱塘江灯光秀，看完几分钟回世茂智慧之门暖和休息。","cost":95}],"timeline":[{"id":"d1-1","time":"10:50","title":"萧山机场 T3 落地取行李","note":"打车走机场公路约 25 分钟直达滨江住处。","place":"杭州萧山国际机场T3航站楼","mapY":0.68,"mapZone":"接驳带 · 机场出发"},{"id":"d1-2","time":"12:00","title":"滨江区世茂智慧之门 C 栋","note":"快速存包或办入住，出门前把帽子、围巾、暖宝宝装进随身包（下午全程临水风硬）。","tag":"带帽围暖贴","alert":true,"place":"杭州市滨江区世茂智慧之门C栋","mapY":0.7,"mapZone":"接驳带 · 滨江住处"},{"id":"d1-3","time":"12:25","title":"午饭速吃别等大餐","note":"别去星光大道正餐馆子等位！楼下便利店/简餐垫口，或直接坐地铁进城到吴山广场吃碗 15 分钟搞定的伍子/慧娟面馆，把胃留给晚上。","tag":"速吃提速","place":"伍子面馆(浣纱路店)","mapY":0.36,"mapZone":"主图 · 吴山/浣纱路"},{"id":"d1-4","time":"13:10","title":"地铁星民站进城 · 盯紧 13:30 红线","note":"步行约 7 分钟到 6 号线星民站换 7 号线至吴山广场 C 口。13:30 前抵城照原计划登岛；若航班晚点超 14:00 才到城里，果断舍弃登岛直奔花港+雷峰塔！","tag":"14:00 红线","alert":true,"place":"杭州地铁吴山广场站C口","mapY":0.44,"mapZone":"主图 · 吴山广场站"},{"id":"d1-5","time":"13:45","title":"钱王祠码头上船","note":"避开一公园 1–2 小时大长队！提前在公众号买含上岛通票（55/70 元），联网通用。","tag":"避排队","alert":true,"place":"西湖游船钱王祠码头","mapY":0.4,"mapZone":"主图 · 钱王祠码头"},{"id":"d1-6","time":"14:00","title":"登三潭印月 · 小瀛洲","note":"冬季约 17:00 末班离岛；务必 15:00 前走「花港方向」离岛队上船。","place":"西湖三潭印月","mapY":0.45,"mapZone":"主图 · 小瀛洲岛"},{"id":"d1-7","time":"15:20","title":"花港观鱼漫步","note":"东门出步行约 15 分钟即达雷峰塔，元旦南山路极堵，步行远快于打车。","place":"花港观鱼东门","mapY":0.51,"mapZone":"主图 · 花港观鱼"},{"id":"d1-8","time":"16:15","title":"雷峰塔看 17:07 冬日日落","note":"提前买 40 元电子票；冬季 17:00 停止入园、17:30 闭园，绝不能迟到。","tag":"17:00 停入","alert":true,"place":"雷峰塔景区","mapY":0.53,"mapZone":"主图 · 雷峰塔"},{"id":"d1-9","time":"17:15","title":"长桥公园拍夕照剪影","note":"关键动作：17:00 在雷峰塔上立刻查湖滨点评排号；若排超 1h 或起大风，直接切回滨江 Plan B！","tag":"查号切方案","alert":true,"place":"长桥公园","mapY":0.53,"mapZone":"主图 · 长桥公园"},{"id":"d1-10","time":"17:50","title":"晚餐 · Plan A / Plan B 二选一","note":"湖滨热鸡锅（一席地）/不老里/浩海火烧云，或怕挤直接回滨江吃乔村二十八道。","place":"一席地本地鸡窝(邮电路店)","mapY":0.25,"mapZone":"主图 · 湖滨美食区"},{"id":"d1-11","time":"19:30","title":"湖滨音乐喷泉 / 滨江奥体灯光秀","note":"湖滨三公园喷泉遇大风可能停演；滨江沿江看灯光秀视野更开阔。","place":"西湖音乐喷泉(湖滨三公园)","mapY":0.29,"mapZone":"主图 · 湖滨三公园"},{"id":"d1-12","time":"20:20","title":"返回滨江世茂智慧之门 C 栋","note":"早点休息，养精蓄锐准备明天爬北高峰！","place":"杭州市滨江区世茂智慧之门C栋","mapY":0.72,"mapZone":"接驳带 · 返回滨江"}]},"2":{"num":"02","roman":"CHAPTER II","isoDate":"2027-01-02","verticalTag":"北峰问禅","dateLabel":"2027.01.02 · 周六","coords":"30.24°N 120.09°E · 1399 级台阶","tabShort":"北高峰灵隐","tabSub":"爬山 · 灵顺寺 · 德寿宫","theme":"爬山礼佛与老城 · 12 个节点","title":"晨登北高峰，午后寻宋韵","subtitle":"先爬北高峰拜财神 · 优先约飞来峰下午场更从容 · 午餐三选一 · 免预约德寿宫","hero":"hero_day2.jpg?v=20261229v9","jpg":"day2.jpg?v=20261229v9","hd":"day2_hd.jpg?v=20261229v9","dlName":"Day2_灵隐永福与老城夜游_手机版.jpg","alt":"Day 2 爬北高峰灵顺寺、灵隐寺、永福素面、德寿宫与十五奎巷行程地图","pickerTitle":"Day 2 午餐自由三选一","pickerHint":"点选一家提前看适配场次与红线：走下午场最顺 ① / ③，想吃 ② 须约上午场","pickerKey":"d2-lunch","pickerOptions":[{"id":"yongfu","short":"永福寺·福泉素面（山内）","badge":"① 山内最顺 · 上/下午场皆宜","name":"永福寺 · 福泉素面","meta":"飞来峰景区内 · 人均 ¥20–30 · 十方苑平替","desc":"就在灵隐寺隔壁，零折返最省时！约下午场 12:00 刷证进园就能先吃碗热双菇素面/罗汉素斋。注意：灵隐十方苑已于 2025 年 8 月停业，别白找；寺外备选知竹或庆春朴门。","cost":28,"place":"杭州永福寺福泉书院"},{"id":"jiangnanyi","short":"古荡·江南驿（须上午场）","badge":"② 出山硬菜 · 须约上午场","name":"江南驿（西溪新座店）","meta":"西溪路 550 号 · 3 号线古荡新村 B 口 460m · 人均 ¥129","desc":"2026 宝藏榜、杭州椒麻鸡榜第 1（必点椒麻鸡、孜然菠菜、南乳仔排）。重要红线：午市 11:00–14:00 截单，想中午吃它须约上午场并 11:30 线上先取号；若超过 12:30 才出灵隐果断放弃改 ①/③，排到 13:30 后吃完跳过大井巷喝茶直奔德寿宫。","cost":129,"requiresAm":true,"place":"江南驿(西溪新座店)"},{"id":"paomachang","short":"黄龙·跑马场三明治（快餐）","badge":"③ 黄龙快餐 · 全天免长队","name":"跑马场三明治（曙光路店）","meta":"曙光路 122 号世贸 WTK · 3 号线黄龙洞 B 口 160m · 人均 ¥50","desc":"10:00 开门全天营业（费城奶酪牛肉三明治、和牛芝士堡，点评 90 抵 100 券）。无论上午场 12:30 出山还是下午场 14:45 出山，坐 3 号线到黄龙洞都能免排队快速吃肉回血，稳稳赶 16:30 前德寿宫。","cost":50,"place":"跑马场三明治(曙光路店)"}],"slotTimelines":{"pm":[{"id":"d2-1","time":"07:30","title":"从容起床早餐（下午场不赶早）","note":"已切换至推荐「下午场（12:00 后入园）」时刻表！多睡近 1 小时彻底告别焦虑；必带身份证原件、穿防滑鞋、带保温杯与防风外套。","tag":"下午场模式","alert":true,"place":"杭州市滨江区世茂智慧之门C栋","mapY":0.7,"mapZone":"接驳带 · 滨江出发"},{"id":"d2-2","time":"08:00","title":"星民站转 3 号线换灵隐专线","note":"元旦灵隐网约车限行至外围，坐地铁至黄龙 C 口或东岳 D 口转公交专线最稳。","place":"杭州地铁黄龙体育中心站C口","mapY":0.68,"mapZone":"接驳带 · 3号线换专线"},{"id":"d2-3","time":"09:15","title":"慢爬北高峰 → 灵顺寺（财神庙）","note":"北高峰索道口左侧步道爬 1399 级台阶（约 40 分钟），灵顺寺 8 元香花券现场买免预约；上午时间宽裕，山顶上香拍照不用看表！","tag":"爬山登顶","place":"北高峰灵顺寺","mapY":0.14,"mapZone":"灵隐片区 · 北高峰顶"},{"id":"d2-4","time":"10:45","title":"原路步行或坐索道下山","note":"步行约 25 分钟，或坐索道下行 20 元护膝；切勿盲穿山顶到韬光寺的山路（围墙隔离）。","place":"北高峰索道下站","mapY":0.22,"mapZone":"灵隐片区 · 北高峰下山"},{"id":"d2-5","time":"11:30","title":"入口外稍歇 → 12:00 刷证入飞来峰","note":"在飞来峰主入口外稍作休息喝口热水，12:00 整刷身份证入园（须提前在「杭州灵隐飞来峰」小程序约下午场，不接当日约）。","tag":"12:00 入园","alert":true,"place":"西湖灵隐飞来峰景区入口","mapY":0.3,"mapZone":"灵隐片区 · 飞来峰入口"},{"id":"d2-6","time":"12:15","title":"先吃永福寺 · 福泉素面（零折返）","note":"进景区直奔灵隐隔壁永福寺先吃热素面（¥20–30），正好错开上午场离场潮！注意：江南驿午市 14:00 截单，走下午场吃不上，想吃它请切上方「上午场」。","tag":"最顺午餐","place":"杭州永福寺福泉书院","mapY":0.27,"mapZone":"灵隐片区 · 永福寺"},{"id":"d2-7","time":"13:05","title":"飞来峰造像 → 灵隐寺漫游","note":"吃饱回血后从容逛灵隐寺主殿群与飞来峰石刻，约 1.5 小时不紧不慢。","place":"杭州灵隐寺","mapY":0.24,"mapZone":"灵隐片区 · 灵隐寺"},{"id":"d2-8","time":"14:40","title":"出山直奔老城（黄龙可快吃三明治）","note":"爬完北高峰坚决免走西线！乘灵隐专线转 3 号线直赴老城；若午饭没吃饱，顺路 3 号线黄龙洞 B 口可速买跑马场三明治回血。","place":"跑马场三明治(曙光路店)","mapY":0.72,"mapZone":"接驳带 · 3号线出山"},{"id":"d2-9","time":"15:25","title":"南宋德寿宫遗址博物馆","note":"散客已全面免预约！直接刷身份证或支付宝扫码入馆（16:30 停止入馆，下午场 15:25 到馆逛 1 小时刚好）。","tag":"免预约","place":"南宋德寿宫遗址博物馆","mapY":0.51,"mapZone":"老城片区 · 德寿宫"},{"id":"d2-10","time":"16:35","title":"五柳巷 → 河坊街快过 → 十五奎巷","note":"先顺路去新周记取晚餐号，河坊街主街商业化重快步穿过即可。","tag":"先取号","place":"新周记(鼓楼店)","mapY":0.54,"mapZone":"老城片区 · 十五奎巷"},{"id":"d2-11","time":"18:00","title":"十五奎巷晚餐 + 鼓楼夜景","note":"新周记（稳妥）、江南渔哥（高德上城第 2，私房海鲜须提前电话约）、啫卤爷（必吃榜热煲）或复兴南街阿咪面馆。","place":"杭州鼓楼","mapY":0.56,"mapZone":"老城片区 · 鼓楼夜景"},{"id":"d2-12","time":"20:15","title":"打车回滨江世茂智慧之门 C 栋","note":"结束从容充实的山城一日。","place":"杭州市滨江区世茂智慧之门C栋","mapY":0.72,"mapZone":"接驳带 · 返回滨江"}],"am":[{"id":"d2-1","time":"06:40","title":"早起早餐（上午场冲江南驿/喝茶）","note":"已切换至「上午场（12:00 前入园）」时刻表：适合中午执意吃古荡江南驿 + 下午大井巷喝茶全都要！必带身份证原件、防滑鞋。","tag":"上午场模式","alert":true,"place":"杭州市滨江区世茂智慧之门C栋","mapY":0.7,"mapZone":"接驳带 · 滨江出发"},{"id":"d2-2","time":"07:05","title":"星民站转 3 号线换灵隐专线","note":"元旦灵隐网约车限行至外围，坐地铁至黄龙 C 口或东岳 D 口转公交专线最稳。","place":"杭州地铁黄龙体育中心站C口","mapY":0.68,"mapZone":"接驳带 · 3号线换专线"},{"id":"d2-3","time":"08:25","title":"爬北高峰 → 灵顺寺（财神庙）","note":"北高峰索道口左侧步道爬 1399 级台阶（约 35–45 分钟），灵顺寺 8 元香花券现场买免预约。","tag":"爬山登顶","place":"北高峰灵顺寺","mapY":0.14,"mapZone":"灵隐片区 · 北高峰顶"},{"id":"d2-4","time":"09:50","title":"步行或坐索道下山 · 严守 10:30 红线","note":"步行约 25 分或索道下行 20 元护膝；红线：若 10:30 还没离顶，别省钱直接排索道下山保 12:00 刷证入园！勿盲穿韬光寺。","tag":"10:30 红线","alert":true,"place":"北高峰索道下站","mapY":0.22,"mapZone":"灵隐片区 · 北高峰下山"},{"id":"d2-5","time":"10:25","title":"刷身份证进飞来峰 → 灵隐寺","note":"上午场死线：必须在 12:00 前刷身份证过闸机（须提前在「杭州灵隐飞来峰」小程序预约，不接当日约）。","tag":"12:00 死线","alert":true,"place":"杭州灵隐寺","mapY":0.24,"mapZone":"灵隐片区 · 灵隐寺"},{"id":"d2-6","time":"11:55","title":"午餐自由三选一 · 盯紧 12:30 红线","note":"永福福泉素面（山内最顺）/ 古荡江南驿（11:30 准时手机先取号，若超 12:30 才出山果断放弃）/ 黄龙跑马场三明治（免长队）。","tag":"12:30 红线","alert":true,"place":"江南驿(西溪新座店)","mapY":0.72,"mapZone":"接驳带 · 3号线午餐带"},{"id":"d2-7","time":"13:20","title":"出山前往老城片区","note":"已爬北高峰，午后坚决免走西线！从灵隐/古荡/黄龙乘公交或 3 号线直奔老城。","place":"杭州地铁古荡新村站B口","mapY":0.72,"mapZone":"接驳带 · 进老城"},{"id":"d2-8","time":"14:00","title":"大井巷老茶馆歇脚回血 1 小时","note":"喝杯热龙井把爬山的腿缓回来；若江南驿排队拖到 13:30 后才吃上，主动跳过本段直奔德寿宫！","place":"杭州大井巷","mapY":0.5,"mapZone":"老城片区 · 大井巷"},{"id":"d2-9","time":"15:10","title":"南宋德寿宫遗址博物馆","note":"散客已全面免预约！直接刷身份证或支付宝扫码入馆（16:30 停止入馆）。","tag":"免预约","place":"南宋德寿宫遗址博物馆","mapY":0.51,"mapZone":"老城片区 · 德寿宫"},{"id":"d2-10","time":"16:30","title":"五柳巷 → 河坊街快过 → 十五奎巷","note":"16:30 先顺路去新周记取晚餐号，河坊街主街商业化重快步穿过即可。","tag":"先取号","place":"新周记(鼓楼店)","mapY":0.54,"mapZone":"老城片区 · 十五奎巷"},{"id":"d2-11","time":"18:00","title":"十五奎巷晚餐 + 鼓楼夜景","note":"新周记（稳妥）、江南渔哥（高德上城第 2，私房海鲜须提前电话约）、啫卤爷（必吃榜热煲）或复兴南街阿咪面馆。","place":"杭州鼓楼","mapY":0.56,"mapZone":"老城片区 · 鼓楼夜景"},{"id":"d2-12","time":"20:15","title":"打车回滨江世茂智慧之门 C 栋","note":"结束充实又松弛的山城一日。","place":"杭州市滨江区世茂智慧之门C栋","mapY":0.72,"mapZone":"接驳带 · 返回滨江"}]},"timeline":[]},"3":{"num":"03","roman":"CHAPTER III","isoDate":"2027-01-03","verticalTag":"古镇烟火","dateLabel":"2027.01.03 · 周日","coords":"30.19°N 120.22°E · 起飞 19:20","tabShort":"西兴返程","tabSub":"古镇 · 网红菜场 · T3","theme":"运河与返程 · 10 个核心段","title":"慢行浙东古运河，把烟火装进行囊","subtitle":"睡到自然醒退房存行李 · 11:30 趁早逛吃西兴菜场 · 16:15 从容赴萧山 T3","hero":"hero_day3.jpg?v=20261229v9","jpg":"day3.jpg?v=20261229v9","hd":"day3_hd.jpg?v=20261229v9","dlName":"Day3_西兴古镇菜场与返程_手机版.jpg","alt":"Day 3 西兴古镇、西兴农贸市场与萧山机场 T3 返程行程地图","pickerTitle":"Day 3 清晨节奏自选","pickerHint":"返程日想多睡一觉还是冲早起无人断桥？切换会自动更新首条时间轴","pickerKey":"d3-morning","pickerOptions":[{"id":"sleep","short":"自然醒 09:00 退房逛西兴","badge":"推荐 · 懒人松弛版","name":"睡到自然醒 → 09:00 退房直奔西兴","meta":"前两天走了不少路 · 11:30 趁早逛菜场不扑空","desc":"09:00–09:45 悠闲退房并把行李寄存前台（避开 12:00 退房死线），10 点抵西兴古镇慢逛，11:30 趁早进西兴网红菜场抢强哥葱油饼、吃面馆，16:15 再去 T3 不在机场干等。"},{"id":"duanqiao","short":"07:00 无人断桥晨雾彩蛋","badge":"摄影彩蛋 · 07:00 早起版","name":"07:00 无人断桥白堤晨雾 → 回程西兴","meta":"约 20 分钟打车到断桥 · 出片率封神","desc":"若精神饱满且爱拍照，06:40 先把行李寄存前台再打车直奔断桥残雪与白堤拍清晨无人湖雾，08:45 返程直去西兴古镇汇合主线，零冲突。"}],"timeline":[{"id":"d3-1","time":"09:00","title":"自然醒、退房并寄存行李","note":"出门前先退房存行李在前台，避免逛菜场超 12:00 退房线；摄影党可点上方切换 07:00 断桥彩蛋。","tag":"先退房","place":"杭州市滨江区世茂智慧之门C栋","mapY":0.68,"mapZone":"接驳带 · 滨江住处"},{"id":"d3-2","time":"09:45","title":"前往西兴古镇","note":"从住处打车或星民站乘地铁仅约 10–15 分钟，就在滨江本地超近。","place":"杭州西兴古镇","mapY":0.44,"mapZone":"主图 · 西兴入镇口"},{"id":"d3-3","time":"10:05","title":"铁岭关 → 官河路 → 屋子桥","note":"浙东运河源头老街，青石板、老屋与石桥原汁原味，人少安静好出片。","place":"杭州西兴官河路铁岭关","mapY":0.34,"mapZone":"主图 · 官河老街"},{"id":"d3-4","time":"10:55","title":"过塘行码头专题陈列馆","note":"08:30–16:30 开放，周日正常开馆，免费了解千年运河转运史。","place":"西兴过塘行码头陈列馆","mapY":0.32,"mapZone":"主图 · 陈列馆"},{"id":"d3-5","time":"11:15","title":"永兴闸 → 西兴老街","note":"顺河散步 15 分钟直接接上西兴农贸市场，比原计划提早半小时更不容易卖空。","place":"杭州滨江区西兴老街","mapY":0.37,"mapZone":"主图 · 西兴老街"},{"id":"d3-6","time":"11:30","title":"西兴农贸市场趁早开吃","note":"① 第一时间冲强哥葱油饼防卖光 → ② 12:00 前吃桥头面馆/运河土菜馆少排队 → ③ Lemony 披萨/肉爸热砂锅 → ④ 12:30 萱萱冰爽屋开门视气温收尾（太冷直接跳过）。","tag":"11:30 趁早","alert":true,"place":"杭州西兴农贸市场","mapY":0.3,"mapZone":"主图 · 西兴农贸市场"},{"id":"d3-7","time":"13:30","title":"回世茂智慧之门取行李歇脚","note":"楼下暖和咖啡厅从容刷手机、整理行李，不用早早去候机厅干坐。","place":"杭州市滨江区世茂智慧之门C栋","mapY":0.69,"mapZone":"接驳带 · 取行李歇脚"},{"id":"d3-8","time":"16:15","title":"出发赴萧山机场 T3","note":"平时机场公路约 25 分钟，元旦预留 45 分钟，17:00 抵 T3 依然提前 2 小时 20 分钟非常富余。","tag":"16:15 出发","place":"杭州萧山国际机场T3航站楼","mapY":0.66,"mapZone":"接驳带 · 赴机场T3"},{"id":"d3-9","time":"17:00","title":"值机、安检、候机晚餐","note":"提前 2h20m 抵 T3，从容吃晚饭登机不干等。","place":"杭州萧山国际机场T3航站楼","mapY":0.66,"mapZone":"接驳带 · T3航站楼"},{"id":"d3-10","time":"19:20","title":"起飞返程","note":"带着西湖夕照、北峰山岚与运河烟火平安回家。","place":"杭州萧山国际机场T3航站楼","mapY":0.66,"mapZone":"接驳带 · 平安返程"}]}};
   const ADDRESS_TEXT = '杭州市滨江区世茂智慧之门C栋';
   const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1254,6 +1443,7 @@
   let lastOpener = null;
   let toastTimer = null;
   let revealObserver = null;
+  let mapFocusTimer = null;
 
   const topbar = document.getElementById('topbar');
   const heroEl = document.getElementById('heroTop');
@@ -1266,8 +1456,20 @@
   const heroCoords = document.getElementById('heroCoords');
   const heroTitle = document.getElementById('heroTitle');
   const heroSub = document.getElementById('heroSub');
+  const tripStatusPill = document.getElementById('tripStatusPill');
+  const tripStatusText = document.getElementById('tripStatusText');
   const dayEyebrow = document.getElementById('dayEyebrow');
   const dayHeading = document.getElementById('dayHeading');
+
+  const checkinMeter = document.getElementById('checkinMeter');
+  const checkinText = document.getElementById('checkinText');
+  const checkinFill = document.getElementById('checkinFill');
+  const checkinReset = document.getElementById('checkinReset');
+
+  const slotBox = document.getElementById('slotBox');
+  const slotBtns = [...document.querySelectorAll('[data-slot]')];
+  const slotAlert = document.getElementById('slotAlert');
+  const switchToAmBtn = document.getElementById('switchToAmBtn');
 
   const pickerTitle = document.getElementById('pickerTitle');
   const pickerHint = document.getElementById('pickerHint');
@@ -1282,6 +1484,8 @@
 
   const frameMat = document.getElementById('frameMat');
   const posterImg = document.getElementById('posterImg');
+  const mapFocusBand = document.getElementById('mapFocusBand');
+  const mapFocusLabel = document.getElementById('mapFocusLabel');
   const stageBtn = document.getElementById('stageBtn');
   const openLightboxBtn = document.getElementById('openLightboxBtn');
   const heroLightboxBtn = document.getElementById('heroLightboxBtn');
@@ -1296,18 +1500,141 @@
   const lbCanvas = document.getElementById('lbCanvas');
   const lbPrevBtn = document.getElementById('lbPrevBtn');
   const lbNextBtn = document.getElementById('lbNextBtn');
-  const lbZoomToggle = document.getElementById('lbZoomToggle');
+  const lbZoomOut = document.getElementById('lbZoomOut');
+  const lbZoomIn = document.getElementById('lbZoomIn');
+  const lbZoomReadout = document.getElementById('lbZoomReadout');
   const lbRawLink = document.getElementById('lbRawLink');
   const lbCloseBtn = document.getElementById('lbCloseBtn');
+
+  const planDialog = document.getElementById('planDialog');
+  const planSummaryList = document.getElementById('planSummaryList');
 
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
-  // Masked curtain reveal animation via clean CSS keyframes (never gets stuck at opacity 0)
+  async function copyText(text, successMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      showToast(successMsg);
+    } catch (e) { showToast(text); }
+  }
+
+  // ---------- Persistent State + URL Sync ----------
+  let savedPicks = {};
+  let checkedMap = {};
+  let budgetState = { party: 2, d2Dinner: 'std', cable: true, tea: false };
+  try { savedPicks = JSON.parse(localStorage.getItem('hz-trip-picks-v7') || '{}'); } catch (e) {}
+  try { checkedMap = JSON.parse(localStorage.getItem('hz-trip-checkins-v8') || '{}'); } catch (e) {}
+  try { budgetState = Object.assign(budgetState, JSON.parse(localStorage.getItem('hz-trip-budget-v8') || '{}')); } catch (e) {}
+  if (!savedPicks.d2Slot) savedPicks.d2Slot = 'pm';
+
+  let syncedFromUrl = false;
+  (function applyUrlParams() {
+    const qs = new URLSearchParams(location.search);
+    const validD1 = ['hubin', 'binjiang'];
+    const validD2 = ['yongfu', 'jiangnanyi', 'paomachang'];
+    const validD3 = ['sleep', 'duanqiao'];
+    const validSlot = ['pm', 'am'];
+    if (validD1.includes(qs.get('d1'))) { savedPicks['d1-evening'] = qs.get('d1'); syncedFromUrl = true; }
+    if (validD2.includes(qs.get('d2'))) { savedPicks['d2-lunch'] = qs.get('d2'); syncedFromUrl = true; }
+    if (validSlot.includes(qs.get('d2slot'))) { savedPicks.d2Slot = qs.get('d2slot'); syncedFromUrl = true; }
+    if (validD3.includes(qs.get('d3'))) { savedPicks['d3-morning'] = qs.get('d3'); syncedFromUrl = true; }
+    if (qs.get('dinner') === 'lux' || qs.get('dinner') === 'std') { budgetState.d2Dinner = qs.get('dinner'); syncedFromUrl = true; }
+    if (syncedFromUrl) {
+      try { localStorage.setItem('hz-trip-picks-v7', JSON.stringify(savedPicks)); } catch (e) {}
+    }
+  })();
+
+  function savePicks() {
+    try { localStorage.setItem('hz-trip-picks-v7', JSON.stringify(savedPicks)); } catch (e) {}
+  }
+  function saveCheckins() {
+    try { localStorage.setItem('hz-trip-checkins-v8', JSON.stringify(checkedMap)); } catch (e) {}
+  }
+  function saveBudget() {
+    try { localStorage.setItem('hz-trip-budget-v8', JSON.stringify(budgetState)); } catch (e) {}
+  }
+
+  function getActiveTimeline(dayNum) {
+    const d = DATA[dayNum];
+    if (dayNum === 2) {
+      return d.slotTimelines[savedPicks.d2Slot === 'am' ? 'am' : 'pm'];
+    }
+    if (dayNum === 3 && savedPicks['d3-morning'] === 'duanqiao') {
+      const copy = d.timeline.slice();
+      copy[0] = {
+        id: 'd3-1-egg',
+        time: '06:40',
+        title: '早起彩蛋：存包 → 07:00 无人断桥白堤晨雾',
+        note: '出门前先把行李寄存前台，打车约 20 分钟直奔断桥残雪拍冬日湖雾，08:45 返程直去西兴古镇汇合主线，零冲突！',
+        tag: '摄影彩蛋',
+        alert: true,
+        place: '西湖断桥残雪',
+        mapY: 0.14,
+        mapZone: '早起彩蛋 · 断桥白堤'
+      };
+      return copy;
+    }
+    return d.timeline;
+  }
+
+  // ---------- Trip Countdown & Live Schedule Awareness ----------
+  function parseMin(hhmm) {
+    const m = String(hhmm || '').match(/(\d{1,2}):(\d{2})/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
+  }
+  function getTodayIso() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+  function getLiveNodeIndex(dayNum, items) {
+    if (getTodayIso() !== DATA[dayNum].isoDate) return -1;
+    const now = new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    let idx = -1;
+    for (let i = 0; i < items.length; i++) {
+      const mins = parseMin(items[i].time);
+      if (mins >= 0 && cur >= mins - 15) idx = i;
+    }
+    return idx;
+  }
+  function updateTripStatusPill() {
+    const now = new Date();
+    const todayIso = getTodayIso();
+    const start = new Date('2027-01-01T00:00:00+08:00');
+    const end = new Date('2027-01-03T23:59:59+08:00');
+    if (now < start) {
+      const daysLeft = Math.ceil((start.getTime() - now.getTime()) / 86400000);
+      tripStatusPill.classList.remove('is-live');
+      tripStatusText.textContent = daysLeft === 1 ? '明日启程赴杭州' : ('距启程还有 ' + daysLeft + ' 天');
+    } else if (now <= end) {
+      tripStatusPill.classList.add('is-live');
+      const liveDay = todayIso === '2027-01-01' ? 1 : (todayIso === '2027-01-02' ? 2 : 3);
+      const list = getActiveTimeline(liveDay);
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const nextIt = list.find(it => parseMin(it.time) > curMin);
+      tripStatusText.textContent = nextIt
+        ? ('旅途第 ' + liveDay + ' 天 · 下一站 ' + nextIt.time)
+        : ('旅途第 ' + liveDay + ' 天 · 今日行程尾声');
+    } else {
+      tripStatusPill.classList.remove('is-live');
+      tripStatusText.textContent = '2027 岁首杭州纪念册';
+    }
+  }
+
   function animateHeroText(titleStr, subStr) {
     heroTitle.innerHTML = '<span class="mask-line"><span>' + titleStr + '</span></span>';
     heroSub.textContent = subStr;
@@ -1317,10 +1644,46 @@
     heroEl.classList.add('is-revealing');
   }
 
-  // Interactive Picker (Day 1 Plan A/B, Day 2 Lunch 3-in-1, Day 3 Morning choice)
-  let savedPicks = {};
-  try { savedPicks = JSON.parse(localStorage.getItem('hz-trip-picks-v7') || '{}'); } catch (e) {}
+  // ---------- Day 2 Slot Switcher Sync ----------
+  function syncSlotUI() {
+    const isDay2 = currentDay === 2;
+    slotBox.hidden = !isDay2;
+    if (!isDay2) return;
+    const slot = savedPicks.d2Slot === 'am' ? 'am' : 'pm';
+    slotBtns.forEach(b => {
+      const act = b.dataset.slot === slot;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+    const lunch = savedPicks['d2-lunch'] || 'yongfu';
+    slotAlert.hidden = !(slot === 'pm' && lunch === 'jiangnanyi');
+  }
 
+  slotBtns.forEach(b => b.addEventListener('click', () => {
+    const next = b.dataset.slot;
+    if (savedPicks.d2Slot === next) return;
+    savedPicks.d2Slot = next;
+    budgetState.tea = (next === 'am');
+    savePicks();
+    saveBudget();
+    syncSlotUI();
+    renderTimeline(currentDay);
+    renderBudget();
+    showToast(next === 'pm' ? '已切至下午场：07:30 起床，12:00 进园最从容' : '已切至上午场：06:40 起床，可冲江南驿+喝茶');
+  }));
+
+  switchToAmBtn.addEventListener('click', () => {
+    savedPicks.d2Slot = 'am';
+    budgetState.tea = true;
+    savePicks();
+    saveBudget();
+    syncSlotUI();
+    renderTimeline(currentDay);
+    renderBudget();
+    showToast('已切回上午场，11:30 记得手机先取江南驿号！');
+  });
+
+  // ---------- Interactive Picker ----------
   function renderPicker(d) {
     pickerTitle.textContent = d.pickerTitle;
     pickerHint.textContent = d.pickerHint;
@@ -1329,7 +1692,7 @@
 
     function selectOption(opt, userClicked) {
       savedPicks[d.pickerKey] = opt.id;
-      try { localStorage.setItem('hz-trip-picks-v7', JSON.stringify(savedPicks)); } catch (e) {}
+      savePicks();
       [...pickerGrid.children].forEach(b => {
         const sel = b.dataset.optId === opt.id;
         b.classList.toggle('selected', sel);
@@ -1340,9 +1703,12 @@
       if (!REDUCED_MOTION && userClicked && pickerDetail.animate) {
         pickerDetail.animate(
           [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
         );
       }
+      syncSlotUI();
+      if (currentDay === 3 && userClicked) renderTimeline(3);
+      renderBudget();
       if (userClicked) showToast('已选定：' + opt.name);
     }
 
@@ -1360,47 +1726,263 @@
     selectOption(initOpt, false);
   }
 
-  // Scrollytelling Timeline Cards with IntersectionObserver Stagger
-  function renderTimeline(d) {
+  // ---------- Check-in Progress Meter ----------
+  function updateCheckinMeter(dayNum) {
+    const items = getActiveTimeline(dayNum);
+    const done = items.filter(it => !!checkedMap[it.id]).length;
+    const total = items.length;
+    checkinText.textContent = done === total && total > 0 ? ('今日圆满 ' + done + '/' + total) : ('已走过 ' + done + '/' + total);
+    checkinFill.style.transform = 'scaleX(' + (total ? (done / total).toFixed(4) : 0) + ')';
+    checkinMeter.classList.toggle('is-done', done === total && total > 0);
+    checkinReset.hidden = done === 0;
+  }
+  checkinReset.addEventListener('click', () => {
+    const items = getActiveTimeline(currentDay);
+    items.forEach(it => { delete checkedMap[it.id]; });
+    saveCheckins();
+    renderTimeline(currentDay);
+    showToast('已重置 Day ' + currentDay + ' 打卡状态');
+  });
+
+  // ---------- Map Focus Band Highlight ----------
+  function focusPosterRegion(mapY, labelText) {
+    const pct = Math.min(82, Math.max(4, Math.round((mapY || 0.3) * 100) - 7));
+    const wasOn = mapFocusBand.classList.contains('is-on');
+    if (!wasOn) {
+      mapFocusBand.style.transition = 'opacity 280ms var(--ease-expo)';
+      mapFocusBand.style.top = pct + '%';
+      void mapFocusBand.offsetWidth;
+      mapFocusBand.style.transition = '';
+    } else {
+      mapFocusBand.style.top = pct + '%';
+    }
+    mapFocusLabel.textContent = labelText || '海报定位';
+    mapFocusBand.classList.add('is-on');
+    clearTimeout(mapFocusTimer);
+    mapFocusTimer = setTimeout(() => mapFocusBand.classList.remove('is-on'), 5000);
+
+    // On mobile, switch to map tab so user sees the highlight immediately
+    if (window.innerWidth < 1024) {
+      viewSwitch.setAttribute('data-mode', 'map');
+      workspace.setAttribute('data-view', 'map');
+      viewBtns.forEach(x => x.classList.toggle('active', x.dataset.viewBtn === 'map'));
+      document.getElementById('frameMat').scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'center' });
+    }
+    showToast('已定位海报：' + (labelText || '对应区域'));
+  }
+
+  // ---------- Scrollytelling Timeline with Check-in + Copy + Amap + Map Focus ----------
+  function renderTimeline(dayNum) {
     if (revealObserver) revealObserver.disconnect();
     tlList.innerHTML = '';
+    const items = getActiveTimeline(dayNum);
+    const liveIdx = getLiveNodeIndex(dayNum, items);
     const cards = [];
-    d.timeline.forEach((it, idx) => {
+
+    items.forEach((it, idx) => {
+      const checked = !!checkedMap[it.id];
       const li = document.createElement('li');
-      li.className = 'tl-card' + (it.alert ? ' is-alert' : '');
+      li.className = 'tl-card' + (it.alert ? ' is-alert' : '') + (checked ? ' is-checked' : '') + (idx === liveIdx ? ' is-live-now' : '');
       if (!REDUCED_MOTION) li.classList.add('will-reveal');
+
+      const amapUrl = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(it.place || it.title) + '&city=%E6%9D%AD%E5%B7%9E';
       li.innerHTML =
         '<span class="tl-dot" aria-hidden="true"></span>' +
         '<div class="tl-head">' +
           '<span class="tl-time">' + it.time + '</span>' +
           '<span class="tl-title">' + it.title + '</span>' +
+          (idx === liveIdx ? '<span class="tl-live-tag">此刻进行</span>' : '') +
           (it.tag ? '<span class="tl-tag">' + it.tag + '</span>' : '') +
         '</div>' +
-        '<p class="tl-note">' + it.note + '</p>';
+        '<p class="tl-note">' + it.note + '</p>' +
+        '<div class="tl-actions">' +
+          '<button type="button" class="act-chip check-btn' + (checked ? ' is-stamped' : '') + '" aria-pressed="' + (checked ? 'true' : 'false') + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+            '<span>' + (checked ? '已打卡' : '打卡') + '</span>' +
+          '</button>' +
+          (it.place ? '<button type="button" class="act-chip copy-place-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制地名</button>' : '') +
+          (it.place ? '<a class="act-chip" href="' + amapUrl + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>高德</a>' : '') +
+          '<button type="button" class="act-chip locate-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>看图定位</button>' +
+        '</div>';
+
+      const chkBtn = li.querySelector('.check-btn');
+      chkBtn.addEventListener('click', () => {
+        const next = !checkedMap[it.id];
+        if (next) checkedMap[it.id] = true; else delete checkedMap[it.id];
+        saveCheckins();
+        li.classList.toggle('is-checked', next);
+        chkBtn.classList.toggle('is-stamped', next);
+        chkBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        chkBtn.querySelector('span').textContent = next ? '已打卡' : '打卡';
+        updateCheckinMeter(dayNum);
+        if (next) showToast('已盖章打卡：' + it.title);
+      });
+
+      const cpBtn = li.querySelector('.copy-place-btn');
+      if (cpBtn) cpBtn.addEventListener('click', () => copyText(it.place, '已复制地名：' + it.place));
+
+      const locBtn = li.querySelector('.locate-btn');
+      locBtn.addEventListener('click', () => focusPosterRegion(it.mapY, it.mapZone));
+
       tlList.appendChild(li);
       cards.push(li);
     });
+
+    updateCheckinMeter(dayNum);
 
     if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
       cards.forEach(c => { c.classList.remove('will-reveal'); c.classList.add('is-visible'); });
       return;
     }
+    const vhNow = window.innerHeight || 900;
     let batchOrder = 0;
     revealObserver = new IntersectionObserver(entries => {
       batchOrder = 0;
       for (const entry of entries) {
         if (entry.isIntersecting) {
           const el = entry.target;
-          const delay = Math.min(batchOrder * 45, 240);
+          const delay = Math.min(batchOrder * 35, 160);
           batchOrder++;
           setTimeout(() => el.classList.add('is-visible'), delay);
           revealObserver.unobserve(el);
         }
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    cards.forEach(c => revealObserver.observe(c));
+    }, { threshold: 0.05, rootMargin: '0px 0px -16px 0px' });
+    cards.forEach(c => {
+      if (c.getBoundingClientRect().top < vhNow * 1.05) {
+        c.classList.add('is-visible');
+      } else {
+        revealObserver.observe(c);
+      }
+    });
+    requestAnimationFrame(updateScrollEffects);
   }
 
+  // ---------- Reactive Budget Estimator ----------
+  const partyBtns = [...document.querySelectorAll('[data-party]')];
+  const dinnerBtns = [...document.querySelectorAll('[data-dinner]')];
+  const optCableCar = document.getElementById('optCableCar');
+  const optTeaHouse = document.getElementById('optTeaHouse');
+  const budgetPerPerson = document.getElementById('budgetPerPerson');
+  const budgetGroupTotal = document.getElementById('budgetGroupTotal');
+  const budgetBreakdown = document.getElementById('budgetBreakdown');
+
+  function calcBudget() {
+    const party = Math.max(1, Number(budgetState.party) || 2);
+    const d1Pick = DATA[1].pickerOptions.find(o => o.id === (savedPicks['d1-evening'] || 'hubin')) || DATA[1].pickerOptions[0];
+    const d2Pick = DATA[2].pickerOptions.find(o => o.id === (savedPicks['d2-lunch'] || 'yongfu')) || DATA[2].pickerOptions[0];
+    const d2DinnerCost = budgetState.d2Dinner === 'lux' ? 400 : 90;
+    const tickets = 70 + 40 + 8 + (budgetState.cable ? 20 : 0); // 西湖游船+雷峰塔+灵顺寺+可选索道
+    const food = 35 + d1Pick.cost + d2Pick.cost + (budgetState.tea ? 45 : 0) + d2DinnerCost + 75;
+    // Taxi pool: Airport roundtrip ~120 + Day2 night taxi ~35 + Day3 Xixing short hop ~25 = 180 split by party
+    const taxiPerPerson = Math.round(180 / party);
+    const transit = taxiPerPerson + 26; // + 3 days metro/bus
+    const total = tickets + food + transit;
+    return { party, tickets, food, transit, total, d1Pick, d2Pick, d2DinnerCost };
+  }
+
+  function renderBudget() {
+    partyBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.party) === budgetState.party));
+    dinnerBtns.forEach(b => b.classList.toggle('active', b.dataset.dinner === budgetState.d2Dinner));
+    optCableCar.classList.toggle('active', !!budgetState.cable);
+    optCableCar.setAttribute('aria-pressed', budgetState.cable ? 'true' : 'false');
+    optTeaHouse.classList.toggle('active', !!budgetState.tea);
+    optTeaHouse.setAttribute('aria-pressed', budgetState.tea ? 'true' : 'false');
+
+    const b = calcBudget();
+    budgetPerPerson.textContent = '¥' + b.total;
+    budgetGroupTotal.textContent = b.party + ' 人合计约 ¥' + (b.total * b.party) + '（打车已按 ' + b.party + ' 人平摊）';
+    budgetBreakdown.innerHTML =
+      '<li><span>门票与船票' + (budgetState.cable ? '（含索道）' : '') + '</span><strong>¥' + b.tickets + '</strong></li>' +
+      '<li><span>三日餐饮（' + b.d2Pick.short.split('（')[0] + '等）</span><strong>¥' + b.food + '</strong></li>' +
+      '<li><span>地铁专线 + 机场/返程打车均摊</span><strong>¥' + b.transit + '</strong></li>';
+  }
+
+  partyBtns.forEach(b => b.addEventListener('click', () => {
+    budgetState.party = Number(b.dataset.party);
+    saveBudget();
+    renderBudget();
+  }));
+  dinnerBtns.forEach(b => b.addEventListener('click', () => {
+    budgetState.d2Dinner = b.dataset.dinner;
+    saveBudget();
+    renderBudget();
+  }));
+  optCableCar.addEventListener('click', () => {
+    budgetState.cable = !budgetState.cable;
+    saveBudget();
+    renderBudget();
+  });
+  optTeaHouse.addEventListener('click', () => {
+    budgetState.tea = !budgetState.tea;
+    saveBudget();
+    renderBudget();
+  });
+
+  // ---------- Decision Share Card Dialog ----------
+  function buildSyncUrl() {
+    const u = new URL(location.href.split('#')[0]);
+    u.searchParams.set('d1', savedPicks['d1-evening'] || 'hubin');
+    u.searchParams.set('d2slot', savedPicks.d2Slot === 'am' ? 'am' : 'pm');
+    u.searchParams.set('d2', savedPicks['d2-lunch'] || 'yongfu');
+    u.searchParams.set('d3', savedPicks['d3-morning'] || 'sleep');
+    u.searchParams.set('dinner', budgetState.d2Dinner || 'std');
+    return u.toString() + '#day' + currentDay;
+  }
+
+  function buildTextSummary() {
+    const b = calcBudget();
+    const d3Pick = DATA[3].pickerOptions.find(o => o.id === (savedPicks['d3-morning'] || 'sleep')) || DATA[3].pickerOptions[0];
+    const slotText = savedPicks.d2Slot === 'am' ? '上午场（06:40起，12:00前入园）' : '下午场（07:30起，12:00后入园·推荐）';
+    const doneTodo = todoNodes.reduce((acc, _, i) => acc + (doneState[i] ? 1 : 0), 0);
+    return [
+      '【2027 杭州元旦三日拍板方案】',
+      '· Day 1 晚间：' + b.d1Pick.short,
+      '· Day 2 灵隐场次：' + slotText,
+      '· Day 2 午餐：' + b.d2Pick.short,
+      '· Day 2 老城晚餐：' + (budgetState.d2Dinner === 'lux' ? '江南渔哥私房海鲜（须提前约）' : '新周记/啫卤爷'),
+      '· Day 3 清晨：' + d3Pick.short + '（16:15 赴 T3）',
+      '· 预计人均落地花销：约 ¥' + b.total + '（行前清单已完成 ' + doneTodo + '/' + todoNodes.length + '）',
+      EMBEDDED ? '' : '· 同步手账链接：' + buildSyncUrl()
+    ].filter(Boolean).join('\n');
+  }
+
+  function openPlanDialog(opener) {
+    lastOpener = opener;
+    const b = calcBudget();
+    const d3Pick = DATA[3].pickerOptions.find(o => o.id === (savedPicks['d3-morning'] || 'sleep')) || DATA[3].pickerOptions[0];
+    const slotText = savedPicks.d2Slot === 'am' ? '上午场（06:40起）' : '下午场（07:30起·推荐）';
+    const doneTodo = todoNodes.reduce((acc, _, i) => acc + (doneState[i] ? 1 : 0), 0);
+    planSummaryList.innerHTML =
+      '<li><span class="pdl-k">Day 1 晚间方案</span><span class="pdl-v">' + b.d1Pick.short + '</span></li>' +
+      '<li><span class="pdl-k">Day 2 灵隐场次</span><span class="pdl-v">' + slotText + '</span></li>' +
+      '<li><span class="pdl-k">Day 2 午餐三选一</span><span class="pdl-v">' + b.d2Pick.short + '</span></li>' +
+      '<li><span class="pdl-k">Day 2 老城晚餐</span><span class="pdl-v">' + (budgetState.d2Dinner === 'lux' ? '江南渔哥（须预约）' : '新周记 / 啫卤爷') + '</span></li>' +
+      '<li><span class="pdl-k">Day 3 清晨节奏</span><span class="pdl-v">' + d3Pick.short + '</span></li>' +
+      '<li><span class="pdl-k">落地预算 / 待办</span><span class="pdl-v">人均 ¥' + b.total + ' · 准备 ' + doneTodo + '/' + todoNodes.length + '</span></li>';
+    if (typeof planDialog.showModal === 'function') planDialog.showModal(); else planDialog.setAttribute('open', '');
+  }
+  function closePlanDialog() {
+    if (typeof planDialog.close === 'function' && planDialog.open) planDialog.close(); else planDialog.removeAttribute('open');
+  }
+
+  document.getElementById('openPlanBtn').addEventListener('click', e => openPlanDialog(e.currentTarget));
+  document.getElementById('openPlanBtn2').addEventListener('click', e => openPlanDialog(e.currentTarget));
+  document.getElementById('closePlanBtn').addEventListener('click', closePlanDialog);
+  planDialog.addEventListener('click', e => { if (e.target === planDialog) closePlanDialog(); });
+  planDialog.addEventListener('close', () => { if (lastOpener) lastOpener.focus(); });
+  document.getElementById('copySyncLinkBtn').addEventListener('click', () => {
+    if (EMBEDDED) {
+      copyText(buildTextSummary(), '离线版无网址，已为你复制文字拍板摘要');
+    } else {
+      copyText(buildSyncUrl(), '已复制带拍板状态的专属链接，发微信即可同步');
+    }
+  });
+  document.getElementById('copyTextSummaryBtn').addEventListener('click', () => {
+    copyText(buildTextSummary(), '已复制微信群拍板摘要，直接粘贴发送');
+  });
+
+  // ---------- Day Switching ----------
   function setDay(n, { push = true, animate = true } = {}) {
     const dayNum = Number(n);
     const d = DATA[dayNum];
@@ -1408,13 +1990,12 @@
     const prevDay = currentDay;
     currentDay = dayNum;
 
-    // Hero slide curtain transition
     heroSlides.forEach(s => {
       const sn = Number(s.dataset.hero);
       s.classList.remove('is-prev', 'is-active');
       if (sn === prevDay && prevDay !== dayNum) s.classList.add('is-prev');
       if (sn === dayNum) {
-        if (animate) void s.offsetWidth; // restart curtain animation cleanly
+        if (animate) void s.offsetWidth;
         s.classList.add('is-active');
       }
     });
@@ -1432,10 +2013,11 @@
 
     dayEyebrow.textContent = 'DAY ' + d.num + ' · ' + d.theme;
     dayHeading.textContent = d.title;
+    mapFocusBand.classList.remove('is-on');
+    syncSlotUI();
     renderPicker(d);
-    renderTimeline(d);
+    renderTimeline(dayNum);
 
-    // Poster map sync
     if (posterImg.getAttribute('src') !== d.jpg) {
       const targetSrc = d.jpg;
       if (animate) {
@@ -1460,7 +2042,10 @@
     syncLightboxDay();
     updateScrollEffects();
 
-    if (push && history.replaceState) history.replaceState(null, '', '#day' + dayNum);
+    if (push && history.replaceState) {
+      const qs = location.search || '';
+      history.replaceState(null, '', qs + '#day' + dayNum);
+    }
   }
 
   dayTriggers.forEach(el => el.addEventListener('click', () => {
@@ -1470,7 +2055,7 @@
     if (!same) showToast('已切换至 Day ' + targetDay + ' · ' + DATA[targetDay].verticalTag);
   }));
 
-  // Mobile mode toggle (Interactive Timeline vs Full Poster Map)
+  // Mobile mode toggle
   const viewSwitch = document.getElementById('viewSwitch');
   const workspace = document.getElementById('workspace');
   const viewBtns = [...document.querySelectorAll('[data-view-btn]')];
@@ -1481,7 +2066,7 @@
     viewBtns.forEach(x => x.classList.toggle('active', x === b));
   }));
 
-  // Scroll-driven Parallax + Progress Silk Ribbon + Brush Timeline Scrub (60fps rAF throttled)
+  // 60fps Scroll Scrubbing
   let scrollTicking = false;
   function updateScrollEffects() {
     scrollTicking = false;
@@ -1492,16 +2077,13 @@
     topbar.classList.toggle('scrolled', y > 60);
 
     if (!REDUCED_MOTION) {
-      // Subtle 10% hero parallax within top viewport
       if (y < window.innerHeight * 1.2) {
         heroBackdrop.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
       }
-      // Ink brush timeline progress scrub
       const rect = tlWrap.getBoundingClientRect();
       const vh = window.innerHeight;
       const prog = Math.min(1, Math.max(0.08, (vh * 0.65 - rect.top) / Math.max(1, rect.height)));
       tlRailFill.style.transform = 'scaleY(' + prog.toFixed(4) + ')';
-      // Guarantee fast-scroll / anchor-jump never leaves passed timeline cards hidden
       tlList.querySelectorAll('.tl-card.will-reveal:not(.is-visible)').forEach(c => {
         if (c.getBoundingClientRect().top < vh * 0.96) c.classList.add('is-visible');
       });
@@ -1513,7 +2095,7 @@
     if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScrollEffects); }
   }, { passive: true });
 
-  // Subtle 3D tilt on framed poster stage (desktop pointer only)
+  // Subtle 3D tilt on desktop poster frame
   if (!REDUCED_MOTION && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
     frameMat.addEventListener('mousemove', e => {
       const r = frameMat.getBoundingClientRect();
@@ -1526,12 +2108,30 @@
     });
   }
 
-  // Lightbox (native <dialog> with focus restoration & 1:1 zoom)
-  function setLbZoom(zoomed) {
-    lbCanvas.classList.toggle('is-zoomed', zoomed);
-    lbZoomToggle.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
-    lbZoomToggle.textContent = zoomed ? '适配屏幕' : '1:1 放大细节';
+  // ---------- Enhanced Lightbox: Multi-level Zoom + Drag-to-Pan + Quick Zone Jump ----------
+  const ZOOM_STEPS = [0, 1080, 1520, 2160]; // 0 = fit width
+  let zoomIdx = 0;
+
+  function applyLbZoom(nextIdx) {
+    zoomIdx = Math.max(0, Math.min(ZOOM_STEPS.length - 1, nextIdx));
+    const w = ZOOM_STEPS[zoomIdx];
+    if (w === 0) {
+      lbImg.style.width = '100%';
+      lbImg.style.maxWidth = '920px';
+      lbZoomReadout.textContent = '适配';
+      lbCanvas.classList.remove('can-pan');
+    } else {
+      lbImg.style.maxWidth = 'none';
+      lbImg.style.width = w + 'px';
+      lbZoomReadout.textContent = Math.round((w / 1080) * 100) + '%';
+      lbCanvas.classList.add('can-pan');
+    }
+    lbZoomOut.disabled = zoomIdx === 0;
+    lbZoomIn.disabled = zoomIdx === ZOOM_STEPS.length - 1;
+    lbZoomOut.style.opacity = zoomIdx === 0 ? '0.4' : '1';
+    lbZoomIn.style.opacity = zoomIdx === ZOOM_STEPS.length - 1 ? '0.4' : '1';
   }
+
   function syncLightboxDay() {
     const d = DATA[currentDay];
     if (!d) return;
@@ -1553,7 +2153,7 @@
     lbCaption.textContent = 'DAY ' + d.num + ' · ' + d.title;
     lbImg.alt = d.alt;
     lbImg.src = EMBEDDED ? d.jpg : (d.hd || d.jpg);
-    setLbZoom(false);
+    applyLbZoom(0);
     lbCanvas.scrollTop = 0;
     if (typeof lightbox.showModal === 'function') lightbox.showModal(); else lightbox.setAttribute('open', '');
     lbCloseBtn.focus();
@@ -1567,12 +2167,41 @@
   lbCloseBtn.addEventListener('click', closeLightbox);
   lbPrevBtn.addEventListener('click', () => { if (currentDay > 1) setDay(currentDay - 1, { push: true, animate: true }); });
   lbNextBtn.addEventListener('click', () => { if (currentDay < 3) setDay(currentDay + 1, { push: true, animate: true }); });
-  lbZoomToggle.addEventListener('click', () => setLbZoom(!lbCanvas.classList.contains('is-zoomed')));
-  lbImg.addEventListener('click', () => setLbZoom(!lbCanvas.classList.contains('is-zoomed')));
-  lbCanvas.addEventListener('click', e => { if (e.target === lbCanvas) closeLightbox(); });
+  lbZoomIn.addEventListener('click', () => applyLbZoom(zoomIdx + 1));
+  lbZoomOut.addEventListener('click', () => applyLbZoom(zoomIdx - 1));
+  lbImg.addEventListener('dblclick', () => applyLbZoom(zoomIdx === 0 ? 1 : 0));
+
+  // Mouse drag-to-pan when zoomed
+  let isDragging = false, dragX = 0, dragY = 0, startSL = 0, startST = 0;
+  lbCanvas.addEventListener('mousedown', e => {
+    if (zoomIdx === 0 || e.target.closest('.lb-jump-bar')) return;
+    isDragging = true;
+    dragX = e.clientX; dragY = e.clientY;
+    startSL = lbCanvas.scrollLeft; startST = lbCanvas.scrollTop;
+    lbCanvas.classList.add('is-panning');
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    lbCanvas.scrollLeft = startSL - (e.clientX - dragX);
+    lbCanvas.scrollTop = startST - (e.clientY - dragY);
+  });
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    lbCanvas.classList.remove('is-panning');
+  });
+
+  // Quick zone jumps inside Lightbox
+  document.querySelectorAll('.lb-jump').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ratio = Number(btn.dataset.jump) || 0;
+      const targetY = Math.round(lbImg.offsetHeight * ratio);
+      lbCanvas.scrollTo({ top: targetY, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    });
+  });
   lightbox.addEventListener('close', () => { if (lastOpener) lastOpener.focus(); });
 
-  // Theme toggle (Paper vs Ink dark)
+  // ---------- Theme Toggle ----------
   const THEME_KEY = 'hz-trip-theme';
   const themeToggle = document.getElementById('themeToggle');
   const themeLabel = document.getElementById('themeLabel');
@@ -1602,21 +2231,12 @@
     showToast(next === 'ink' ? '已切换至西湖夜读模式' : '已切换至宣纸画册模式');
   });
 
-  // Copy address
-  document.getElementById('copyAddrBtn').addEventListener('click', async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(ADDRESS_TEXT);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = ADDRESS_TEXT; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      }
-      showToast('已复制住处地址，可直接粘贴打车');
-    } catch (e) { showToast('住处：' + ADDRESS_TEXT); }
+  // Copy base address
+  document.getElementById('copyAddrBtn').addEventListener('click', () => {
+    copyText(ADDRESS_TEXT, '已复制住处地址，可直接粘贴打车');
   });
 
-  // Checklist with SVG Progress Ring & Ready Seal stamp
+  // Checklist with SVG Progress Ring & Ready Seal
   const TODO_KEY = 'hz-trip-v5-todo';
   const todoNodes = [...document.querySelectorAll('#todoList .todo-item')];
   const todoProgress = document.getElementById('todoProgress');
@@ -1650,6 +2270,7 @@
   // Keyboard arrows
   document.addEventListener('keydown', e => {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (planDialog.open) return;
     if (e.key === 'ArrowRight' && currentDay < 3) setDay(currentDay + 1, { push: true, animate: true });
     if (e.key === 'ArrowLeft' && currentDay > 1) setDay(currentDay - 1, { push: true, animate: true });
   });
@@ -1660,8 +2281,11 @@
     });
   }
 
+  updateTripStatusPill();
+  renderBudget();
   const hashMatch = location.hash.match(/day([123])/);
   setDay(hashMatch ? hashMatch[1] : 1, { push: false, animate: true });
+  if (syncedFromUrl) showToast('已自动载入链接中的拍板方案！');
 </script>
 </body>
 </html>
